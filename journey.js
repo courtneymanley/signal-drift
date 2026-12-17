@@ -47,12 +47,14 @@ const journey = {
       name: "Facts",
       title: "The versions stop agreeing",
       opener: [
-        "This is where I see a story split. In these three chains, the versions disagree about what's true rather than just simplifying or rewording it. An AI summary says there's no thyroid recall to find, four weeks after the FDA posted one. The health secretary says the measles coverage is trying to scare people, and then a coroner and the state disagree about one of the deaths. On one ABC screen, the video caption says the country “will soon lose” its measles elimination status. The headline right below it says it already has.",
+        "This is where I see a story split. In these five chains, the versions stop agreeing. Some disagree about what's true. Others drop the fact the last version led with. An AI summary says there's no thyroid recall to find, four weeks after the FDA posted one. The health secretary says the measles coverage is trying to scare people. Then a coroner and the state disagree about one of the deaths. The last four chains follow measles from one county's deaths to the whole country losing its elimination status. On one ABC screen, the video caption says the country “will soon lose” its measles elimination status. The headline right below it says it already has.",
         "If you'd only seen one of these versions, which one would you have believed?"
       ],
       chains: [
         "Thyroid tablet recall",
         "Measles deaths, Pennsylvania",
+        "New York's first measles death in 30 years",
+        "Measles, the national count",
         "Measles elimination status"
       ]
     }
