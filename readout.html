@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readout — Signal Drift</title>
+<meta name="claude:search" content="A year-in-review page for a health-news capture project: big numbers and simple bar charts counting screenshots, sources, capture days, linked story chains, arrival times and site edits. Dark, monospace, signal-themed. Like a personal wrapped recap for a research log.">
+<meta name="description" content="Signal Drift, Readout. Fall 2026, counted: every capture, source, chain and site edit, from the log itself.">
+<link rel="stylesheet" href="style.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("anim");</script>
+<style>
+.readout .figure{display:flex;flex-direction:column;gap:.2rem;margin:0 0 1.6rem}
+.readout .num{font-family:var(--mono);font-weight:700;font-size:clamp(3.4rem,13vw,6.5rem);line-height:1;letter-spacing:-.03em;color:var(--acc,var(--rel-revised));font-variant-numeric:tabular-nums}
+.readout .num.sm{font-size:clamp(2.2rem,8vw,3.2rem)}
+.readout .num-label{font-family:var(--mono);font-size:.8rem;color:var(--muted-ink)}
+.readout .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5rem 1.25rem;margin:1.5rem 0 1.75rem;padding:1.25rem 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.readout .stats div{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.readout .stats b{font-family:var(--mono);font-size:1.9rem;line-height:1.05;color:var(--ink)}
+.readout .stats span{font-size:.84rem;color:var(--muted-ink)}
+.readout .bars{list-style:none;margin:1.25rem 0 1.5rem;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.readout .bars li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 2.5rem;gap:.75rem;align-items:center}
+.readout .bl{font-size:.88rem;color:var(--ink)}
+.readout .bt{height:14px;background:var(--card-bg);border-radius:2px;overflow:hidden}
+.readout .bf{display:block;height:100%;background:var(--acc,var(--rel-revised));border-radius:0 4px 4px 0;transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.readout .bf.both{background:var(--rel-both)}
+.anim .readout section:not(.counted) .bf{transform:scaleX(0)}
+.readout .bars li:nth-child(2) .bf{transition-delay:.08s}.readout .bars li:nth-child(3) .bf{transition-delay:.16s}.readout .bars li:nth-child(4) .bf{transition-delay:.24s}.readout .bars li:nth-child(5) .bf{transition-delay:.32s}.readout .bars li:nth-child(6) .bf{transition-delay:.4s}.readout .bars li:nth-child(7) .bf{transition-delay:.48s}
+.readout section h2::before{color:var(--acc,var(--rel-revised))}
+.readout .stats b,.readout .bv{font-variant-numeric:tabular-nums}
+.readout .stats{border-color:color-mix(in srgb,var(--acc,var(--line)) 45%,var(--line))}
+.readout .num{text-shadow:0 0 28px color-mix(in srgb,var(--acc,var(--rel-revised)) 35%,transparent)}
+.readout .bv{font-family:var(--mono);font-size:.85rem;text-align:right;color:var(--ink)}
+.readout .note{font-family:var(--mono);font-size:.74rem;color:var(--muted-ink);margin:-.4rem 0 1rem;max-width:68ch}
+.readout .steps{list-style:none;margin:1.25rem 0;padding:0 0 0 1rem;border-left:2px dashed var(--acc,var(--line));display:flex;flex-direction:column;gap:1rem}
+.readout .steps li{display:grid;grid-template-columns:5rem 6rem minmax(0,1fr);gap:.75rem;align-items:baseline}
+.readout .sd{font-family:var(--mono);font-size:.85rem;color:var(--acc,var(--rel-revised))}
+.readout .sc{font-family:var(--mono);font-size:.75rem;color:var(--muted-ink)}
+.readout .st{font-size:.9rem}
+.readout .sources{font-family:var(--mono);font-size:.72rem;color:var(--muted-ink);border-top:1px solid var(--line);padding-top:1.25rem;max-width:68ch}
+@media (max-width:560px){.readout .bars li{grid-template-columns:minmax(0,1fr) 2.5rem}.readout .bt{grid-column:1/-1;grid-row:2}.readout .steps li{grid-template-columns:5rem minmax(0,1fr)}.readout .st{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.readout .bf{transition:none!important}.anim .readout section .bf{transform:none}}
+</style>
+</head>
+<body>
+
+<div class="signal-meter" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Site">
+  <div class="site-nav-inner">
+    <a href="index.html#/">Journey</a>
+    <a href="index.html#/log">Log</a>
+    <a href="vision.html">Vision Statement</a>
+    <a href="method.html">Method</a>
+    <a href="readout.html" aria-current="page">Readout</a>
+  </div>
+</nav>
+
+<header class="site-header">
+  <p class="eyebrow">The Capture Project</p>
+  <h1>Readout</h1>
+  <p class="tagline">
+    Fall 2026, counted. Everything on this page comes from the log itself. That includes the
+    record under each capture, the time my phone stamped on each screenshot, and the site's own
+    edit history. Nothing here is estimated. Where I couldn't count something, I say so.
+  </p>
+</header>
+
+<main class="vision-page readout">
+
+  <section style="--acc:#4fc9a8">
+    <h2>Captures</h2>
+    <div class="figure"><span class="num">106</span><span class="num-label">captures on the log</span></div>
+    <p>106 captures over 85 days, from Aug 25 to Nov 17. I captured on 30 of those days.</p>
+    <ol class="bars"><li title="August (from the 25th): 29"><span class="bl">August (from the 25th)</span><span class="bt"><span class="bf" style="width:63.0%"></span></span><span class="bv">29</span></li><li title="September: 46"><span class="bl">September</span><span class="bt"><span class="bf" style="width:100.0%"></span></span><span class="bv">46</span></li><li title="October: 14"><span class="bl">October</span><span class="bt"><span class="bf" style="width:30.4%"></span></span><span class="bv">14</span></li><li title="November (to the 17th): 17"><span class="bl">November (to the 17th)</span><span class="bt"><span class="bf" style="width:37.0%"></span></span><span class="bv">17</span></li></ol>
+  </section>
+
+  <section style="--acc:#6aa9f0">
+    <h2>Where it reached me</h2>
+    <div class="figure"><span class="num sm">76 of 106</span><span class="num-label">came through Apple News</span></div>
+    <p>That's my feed, not the whole news. 10 were video.</p>
+    <ol class="bars"><li title="Apple News: 76"><span class="bl">Apple News</span><span class="bt"><span class="bf" style="width:100.0%"></span></span><span class="bv">76</span></li><li title="Facebook: 13"><span class="bl">Facebook</span><span class="bt"><span class="bf" style="width:17.1%"></span></span><span class="bv">13</span></li><li title="Mobile web: 7"><span class="bl">Mobile web</span><span class="bt"><span class="bf" style="width:9.2%"></span></span><span class="bv">7</span></li><li title="Instagram: 4"><span class="bl">Instagram</span><span class="bt"><span class="bf" style="width:5.3%"></span></span><span class="bv">4</span></li><li title="Google search: 3"><span class="bl">Google search</span><span class="bt"><span class="bf" style="width:3.9%"></span></span><span class="bv">3</span></li><li title="Alerts: 2"><span class="bl">Alerts</span><span class="bt"><span class="bf" style="width:2.6%"></span></span><span class="bv">2</span></li><li title="News app: 1"><span class="bl">News app</span><span class="bt"><span class="bf" style="width:1.3%"></span></span><span class="bv">1</span></li></ol>
+  </section>
+
+  <section style="--acc:#e6b450">
+    <h2>Who told it</h2>
+    <div class="figure"><span class="num">59</span><span class="num-label">different sources, counting each outlet once</span></div>
+    <p>The Washington Post shows up most, 7 times. 16 captures don't show a byline at all.</p>
+    <ol class="bars"><li title="The Washington Post: 7"><span class="bl">The Washington Post</span><span class="bt"><span class="bf" style="width:100.0%"></span></span><span class="bv">7</span></li><li title="The Wall Street Journal: 6"><span class="bl">The Wall Street Journal</span><span class="bt"><span class="bf" style="width:85.7%"></span></span><span class="bv">6</span></li><li title="Newsweek: 6"><span class="bl">Newsweek</span><span class="bt"><span class="bf" style="width:85.7%"></span></span><span class="bv">6</span></li><li title="CNN: 4"><span class="bl">CNN</span><span class="bt"><span class="bf" style="width:57.1%"></span></span><span class="bv">4</span></li></ol>
+    <p class="note">Six more sources tie at 3 each.</p>
+  </section>
+
+  <section style="--acc:#f27aa6">
+    <h2>When</h2>
+    <p>Sunday was my capture day, with 34 captures. Saturday got one.</p>
+    <ol class="bars"><li title="Sunday: 34"><span class="bl">Sunday</span><span class="bt"><span class="bf" style="width:100.0%"></span></span><span class="bv">34</span></li><li title="Monday: 10"><span class="bl">Monday</span><span class="bt"><span class="bf" style="width:29.4%"></span></span><span class="bv">10</span></li><li title="Tuesday: 15"><span class="bl">Tuesday</span><span class="bt"><span class="bf" style="width:44.1%"></span></span><span class="bv">15</span></li><li title="Wednesday: 14"><span class="bl">Wednesday</span><span class="bt"><span class="bf" style="width:41.2%"></span></span><span class="bv">14</span></li><li title="Thursday: 11"><span class="bl">Thursday</span><span class="bt"><span class="bf" style="width:32.4%"></span></span><span class="bv">11</span></li><li title="Friday: 21"><span class="bl">Friday</span><span class="bt"><span class="bf" style="width:61.8%"></span></span><span class="bv">21</span></li><li title="Saturday: 1"><span class="bl">Saturday</span><span class="bt"><span class="bf" style="width:2.9%"></span></span><span class="bv">1</span></li></ol>
+    <div class="stats">
+      <div><b>21</b><span>captures on Sunday, Aug 30, the busiest single day. That's about one in five of the whole log.</span></div>
+      <div><b>13 days</b><span>the longest stretch without a capture, Sep 30 to Oct 13</span></div>
+      <div><b>10:18 am</b><span>the earliest a capture happened, by the clock</span></div>
+      <div><b>2:18 am</b><span>the latest</span></div>
+    </div>
+    <p>Most captures happened between noon and 5 pm.</p>
+    <ol class="bars"><li title="Morning: 14"><span class="bl">Morning</span><span class="bt"><span class="bf" style="width:27.5%"></span></span><span class="bv">14</span></li><li title="Noon–5 pm: 51"><span class="bl">Noon–5 pm</span><span class="bt"><span class="bf" style="width:100.0%"></span></span><span class="bv">51</span></li><li title="Evening: 26"><span class="bl">Evening</span><span class="bt"><span class="bf" style="width:51.0%"></span></span><span class="bv">26</span></li><li title="Night: 5"><span class="bl">Night</span><span class="bt"><span class="bf" style="width:9.8%"></span></span><span class="bv">5</span></li><li title="After midnight: 2"><span class="bl">After midnight</span><span class="bt"><span class="bf" style="width:3.9%"></span></span><span class="bv">2</span></li></ol>
+    <p class="note">Times of day count the 98 captures that have a clock time. The other 8 only show a date.</p>
+  </section>
+
+  <section style="--acc:#4fc9a8">
+    <h2>What drifted</h2>
+    <div class="figure"><span class="num">16</span><span class="num-label">chains, linking 45 captures</span></div>
+    <p>14 chains are revised. 2 are revised and contested. None is contested only.</p>
+    <ol class="bars">
+<li><span class="bl"><span class="tag chain-tag-revised">Revised</span></span><span class="bt"><span class="bf" style="width:100%"></span></span><span class="bv">14</span></li>
+<li><span class="bl"><span class="tag chain-tag-both">Revised + Contested</span></span><span class="bt"><span class="bf both" style="width:14.3%"></span></span><span class="bv">2</span></li>
+<li><span class="bl"><span class="tag chain-tag-contested">Contested only</span></span><span class="bt"></span><span class="bv">0</span></li></ol>
+    <p>The longest chain is Measles deaths, Pennsylvania, with 9 versions. Measles shows up in 19 captures. 4 of the 16 chains are about it.</p>
+    <div class="stats">
+      <div><b>135</b><span>numbered pins in the margins</span></div>
+      <div><b>29</b><span>points of change named between captures</span></div>
+      <div><b>34</b><span>captures with words placed on the image</span></div>
+      <div><b>16</b><span>captures with something redacted</span></div>
+    </div>
+  </section>
+
+  <section style="--acc:#a6d65a">
+    <h2>Arrival</h2>
+    <div class="figure"><span class="num sm">2 days</span><span class="num-label">and a little over, the median wait from publish to my screenshot</span></div>
+    <p>18 chain captures show a full publish or update time. For those captures, the median wait between publish and my screenshot was a little over 2 days. The fastest took about an hour. The slowest took 28 days.</p>
+    <div class="stats">
+      <div><b>~1 hour</b><span>fastest, counted from the update time</span></div>
+      <div><b>28 days</b><span>slowest</span></div>
+      <div><b>293 days</b><span>the oldest story in the log. Published Jan 9, captured Oct 29.</span></div>
+    </div>
+  </section>
+
+  <section style="--acc:#9b9cf7">
+    <h2>The site</h2>
+    <p>The site started as The Understory on Aug 25. I renamed it Signal Drift on Sep 13 at 7:45 pm. Three styles got mocked up. I kept one.</p>
+    <div class="stats">
+      <div><b>26</b><span>commits</span></div>
+      <div><b>2</b><span>pull requests</span></div>
+      <div><b>7,166</b><span>lines added</span></div>
+      <div><b>1,409</b><span>lines taken out</span></div>
+    </div>
+    <ol class="steps"><li><span class="sd">Aug 25</span><span class="sc">8 commits</span><span class="st">The first build goes up, as The Understory.</span></li><li><span class="sd">Sep 13</span><span class="sc">7 commits</span><span class="st">Renamed Signal Drift at 7:45 pm. The two first-week captures come down.</span></li><li><span class="sd">Sep 14</span><span class="sc">1 commit</span><span class="st"></span></li><li><span class="sd">Sep 24</span><span class="sc">1 commit</span><span class="st"></span></li><li><span class="sd">Oct 26</span><span class="sc">4 commits</span><span class="st">16 new captures, then navigation. Two pull requests, both written in Claude Code and merged by me.</span></li><li><span class="sd">Nov 11</span><span class="sc">3 commits</span><span class="st">New captures.</span></li><li><span class="sd">Dec 17</span><span class="sc">2 commits</span><span class="st">The voice pass and the redaction fix go live. Then 4 new captures and the Measles elimination status chain.</span></li></ol>
+  </section>
+
+  <section style="--acc:#4fc9a8">
+    <h2>Hours</h2>
+    <p>I didn't keep a timer, so I can't tell you how many hours this took. Here's what I can count instead.</p>
+    <div class="stats">
+      <div><b>114</b><span>days from the first commit to the last</span></div>
+      <div><b>30</b><span>days I captured something</span></div>
+      <div><b>7</b><span>days I published</span></div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <p class="vision-lead">The log is still open. A readout is only where the signal stood on the day I counted it.</p>
+    <p class="sources">Counted Dec 17, 2026, from the records in entries.js, the publish times in arrival.js, and this site's commit history on GitHub.</p>
+  </section>
+
+  <a class="back-to-log" href="index.html">&larr; Back to the journey</a>
+
+</main>
+
+<footer class="site-footer">
+  <p>Signal Drift &middot; The Capture Project &middot; CMM 502 &middot; Courtney Manley</p>
+</footer>
+
+<script src="scroll-effects.js"></script>
+<script>
+{
+  // Count-up: every number in a big figure, stat or bar value rolls up from zero
+  // the first time its section scrolls into view. The HTML holds the final
+  // values, so without script (or with reduced motion) the page reads the same.
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targets = document.querySelectorAll(".readout .num, .readout .stats b, .readout .bv");
+  if (!still && "IntersectionObserver" in window) {
+    const fmt = (n, pad, comma) => {
+      let t = String(n);
+      if (pad) t = t.padStart(2, "0");
+      if (comma) t = n.toLocaleString("en-US");
+      return t;
+    };
+    const parts = el => {
+      const out = [];
+      el.dataset.final = el.textContent;
+      el.textContent.replace(/(:?)(\d[\d,]*)/g, (m, colon, num, i) => {
+        out.push({ i, len: m.length, colon, val: +num.replace(/,/g, ""), comma: num.includes(",") });
+      });
+      return out;
+    };
+    const paint = (el, ps, k) => {
+      let t = el.dataset.final, shift = 0;
+      for (const p of ps) {
+        const v = Math.round(p.val * k);
+        const rep = p.colon + fmt(v, !!p.colon, p.comma);
+        t = t.slice(0, p.i + shift) + rep + t.slice(p.i + shift + p.len);
+        shift += rep.length - p.len;
+      }
+      el.textContent = t;
+    };
+    const items = [...targets].map(el => ({ el, ps: parts(el) }));
+    items.forEach(it => paint(it.el, it.ps, 0));
+    const run = sec => {
+      requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.add("counted")));
+      const mine = items.filter(it => sec.contains(it.el));
+      const big = mine.some(it => it.el.classList.contains("num"));
+      const dur = 1500, t0 = performance.now();
+      const step = now => {
+        const x = Math.min(1, (now - t0) / dur);
+        const k = 1 - Math.pow(1 - x, 3);
+        mine.forEach(it => paint(it.el, it.ps, k));
+        if (x < 1) requestAnimationFrame(step);
+        else mine.forEach(it => (it.el.textContent = it.el.dataset.final));
+      };
+      requestAnimationFrame(step);
+    };
+    const counter = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { run(e.target); counter.unobserve(e.target); } });
+    }, { threshold: 0, rootMargin: "0px 0px -15% 0px" });
+    document.querySelectorAll(".readout section").forEach(sec => counter.observe(sec));
+  }
+}
+</script>
+</body>
+</html>
