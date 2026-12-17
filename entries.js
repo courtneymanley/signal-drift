@@ -300,6 +300,41 @@ const chains = [
           }
         ],
         "change": "Point of change: three deaths on Sept. 13 became five by Sept. 30, and the story grew from one county to the whole state. The captures still don't tell me whether the newborn is one of the five."
+      },
+      {
+        "id": "IMG_0021",
+        "date": "2026-11-11",
+        "image": "images/IMG_0021.jpg",
+        "w": 720,
+        "h": 1392,
+        "alt": "Screenshot: NBC Nightly News with Tom Llamas. Headline: All 8 of her children got measles. She has no regrets.",
+        "record": {
+          "source": "NBC Nightly News with Tom Llamas",
+          "format": "Facebook post (video)",
+          "byline": "Erin McLaughlin (reporting, per post text)",
+          "published": "posted 23 hours before capture",
+          "captured": "2026-11-11 15:37"
+        },
+        "redaction": "Covered the top strip, which shows blurred remnants of the previous post's reaction buttons, and a sliver of the next post at the bottom.",
+        "role": "revises",
+        "marks": [
+          {
+            "x": 55,
+            "y": 21,
+            "note": "Lancaster is now “the epicenter of a deadly outbreak,” but I no longer see a death count."
+          },
+          {
+            "x": 40,
+            "y": 46.5,
+            "note": "“She has no regrets.” I see the focus shifting from the deaths to a mother's choice."
+          },
+          {
+            "x": 45,
+            "y": 86.5,
+            "note": "“We did a lot of research, reading.” I'm getting her account in her own words."
+          }
+        ],
+        "change": "Point of change: the running count disappears. Five deaths on Sept. 30 become “a deadly outbreak,” while the stakes grow. After 26 years, the U.S. “could be on the verge” of losing its measles-elimination status. I'm now reading about a mother whose eight children got measles, rather than someone who died. She says she has no regrets."
       }
     ]
   },
@@ -1554,6 +1589,117 @@ const chains = [
           }
         ],
         "change": "Point of change: two days later, the story is a count of cases, also the highest in 35 years. It switches from deaths to cases, and the deaths drop out of the frame."
+      }
+    ]
+  },
+  {
+    "id": "c16",
+    "title": "Measles elimination status",
+    "relationship": "revised",
+    "divergencePoint": null,
+    "note": "I'm linking these through rising coverage, not a single fact. A story offering advice to families mentions the outbreak in passing. About two weeks later, the country loses its status. That same day, a doctor posts that babies are being born with measles.",
+    "items": [
+      {
+        "id": "IMG_1834",
+        "date": "2026-11-08",
+        "image": "images/IMG_1834.jpg",
+        "w": 720,
+        "h": 1565,
+        "alt": "Screenshot: CNN. Headline: Expecting a new grandchild? Here's why you may need to see your doctor first",
+        "record": {
+          "source": "CNN",
+          "format": "CNN app article",
+          "byline": "Jacqueline Howard",
+          "published": "Nov 4, 2026, 5:00 am EST",
+          "captured": "2026-11-08 15:35"
+        },
+        "role": "start",
+        "marks": [
+          {
+            "x": 45,
+            "y": 16.5,
+            "note": "I wouldn't know this connects to measles from the headline about grandparents and a doctor's visit."
+          },
+          {
+            "x": 45,
+            "y": 66.5,
+            "note": "The caption gives me the reason for the visit: certain vaccines are recommended for grandparents who'll be around a newborn."
+          },
+          {
+            "x": 68,
+            "y": 94,
+            "note": "I only reach measles below, half hidden under the tab bar: “Its worst measles outbreak in decades.” The outbreak is background here."
+          }
+        ],
+        "change": null
+      },
+      {
+        "id": "IMG_0088",
+        "date": "2026-11-17",
+        "image": "images/IMG_0088.jpg",
+        "w": 720,
+        "h": 1565,
+        "alt": "Screenshot: ABC News. Headline: US officially loses measles elimination status, PAHO says",
+        "record": {
+          "source": "ABC News",
+          "format": "Apple News article",
+          "byline": "Youri Benadjaoud",
+          "published": "Nov 17, 2026, 11:17 am EST",
+          "captured": "2026-11-17 11:50"
+        },
+        "role": "revises",
+        "marks": [
+          {
+            "x": 35,
+            "y": 55,
+            "note": "The video caption's “will soon lose” leaves me reading the U.S. status change as something still ahead."
+          },
+          {
+            "x": 50,
+            "y": 66,
+            "note": "The headline's “officially loses” tells me it's happened. I'm seeing two different tenses on the same screen."
+          },
+          {
+            "x": 45,
+            "y": 77,
+            "note": "“First declared in the United States in 2000.” I read that as 26 years of holding this status."
+          }
+        ],
+        "change": "Point of change: the outbreak moves from background to headline. The country has lost its measles elimination status, according to PAHO. It went up at 11:17 am, and I saw it 33 minutes later."
+      },
+      {
+        "id": "IMG_0092b",
+        "date": "2026-11-17",
+        "image": "images/IMG_0092b.jpg",
+        "w": 720,
+        "h": 1157,
+        "alt": "Screenshot: Zachary Rubin, MD. Headline: Babies are now being born with measles in America",
+        "record": {
+          "source": "Zachary Rubin, MD",
+          "format": "Facebook post (video)",
+          "byline": "Zachary Rubin, MD (verified)",
+          "published": "posted 9 hours before capture",
+          "captured": "2026-11-17 21:08"
+        },
+        "role": "revises",
+        "marks": [
+          {
+            "x": 30,
+            "y": 4,
+            "note": "I'm now reading a doctor's account on his own page, with a check mark beside his name."
+          },
+          {
+            "x": 50,
+            "y": 22,
+            "note": "“Babies are now being born with measles in America.” I'm given no location or number."
+          },
+          {
+            "x": 50,
+            "y": 84.5,
+            "note": "“Preventable disease.” I read his framing as emphasizing that this could have been avoided."
+          }
+        ],
+        "change": "Point of change: on the same day the status changes, the focus narrows from the whole country to newborns. I'm moving from an agency's announcement to one doctor's warning, with no place or number given."
       }
     ]
   }
