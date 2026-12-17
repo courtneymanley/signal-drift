@@ -5,6 +5,10 @@
     on the image, detail-level claims -> crop and enlarge, one sequence with
     no words, and out-of-scope captures -> the plain caption below.
   Every capture also gets a separate, collapsible record.
+
+  The log is paginated: a start page, one page per leg, one page per chain
+  (a version at a time), the last stop, and a Log page for everything
+  outside the legs. See the router at the bottom of this file.
 */
 
 (function () {
@@ -209,7 +213,7 @@
   }
 
   /* ---------- overview strip: the whole chain in one row ---------- */
-  function buildOverview(chain) {
+  function buildOverview(chain, current) {
     const wrap = el("div", "chain-overview");
     const head = el("div", "overview-head");
     head.appendChild(el("span", "block-label", `Overview · ${plural(chain.items.length, "version")}`));
@@ -233,9 +237,10 @@
         li.appendChild(b);
         row.appendChild(li);
       }
-      const li = el("li", "ov-step");
+      const li = el("li", "ov-step" + (current === i + 1 ? " is-current" : ""));
       const a = el("a", "ov-step-link");
-      a.href = "#cap-" + slug(it.id);
+      a.href = chainHref(chain, i + 1);
+      if (current === i + 1) a.setAttribute("aria-current", "step");
       const t = el("img");
       t.src = it.image; t.alt = ""; t.loading = "lazy"; t.decoding = "async";
       a.appendChild(t);
@@ -244,7 +249,7 @@
       a.appendChild(el("span", "ov-source", it.record.source));
       const arr = arrivalFor(it);
       if (arr) a.appendChild(el("span", "ov-lag", arr.short));
-      a.setAttribute("aria-label", `Version ${i + 1}: ${it.record.source}, ${formatDate(it.date)}. Jump to it.`);
+      a.setAttribute("aria-label", `Version ${i + 1}: ${it.record.source}, ${formatDate(it.date)}. Open it.`);
       li.appendChild(a);
       row.appendChild(li);
     });
@@ -337,40 +342,6 @@
     dlgState = { chain, i: Math.min(Math.max(1, i), chain.items.length - 1) };
     renderCompare();
     if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
-  }
-
-  function buildChainSection(chain) {
-    const section = el("section", "chain chain-" + chain.relationship);
-    section.id = "chain-" + slug(chain.title || chain.items[0].id);
-    section.dataset.rel = chain.relationship;
-    const header = el("div", "chain-header");
-    header.appendChild(el("span", `chain-tag chain-tag-${chain.relationship}`, RELATIONSHIP_LABELS[chain.relationship] || chain.relationship));
-    if (chain.title) header.appendChild(el("h2", "chain-title", chain.title));
-    section.appendChild(header);
-    if (chain.divergencePoint) section.appendChild(el("p", "chain-divergence", `Diverges on: ${chain.divergencePoint}`));
-    if (chain.note) section.appendChild(el("p", "chain-note", chain.note));
-    if (chain.items.length > 1) section.appendChild(buildOverview(chain));
-
-    if (chain.relationship === "contested") {
-      const fork = el("div", "chain-fork");
-      chain.items.forEach(item => {
-        const b = el("div", "chain-branch");
-        b.appendChild(buildPlate(item));
-        if (item.change) b.appendChild(el("p", "change-text branch-change-text", item.change));
-        fork.appendChild(b);
-      });
-      section.appendChild(fork);
-    } else {
-      // revised and revised + contested both read in the order found. A capture
-      // that contests the ones before it gets a contested connector.
-      const seq = el("div", "chain-sequence");
-      chain.items.forEach((item, i) => {
-        if (i > 0 && item.change) seq.appendChild(buildConnector(item.change, item.role === "contests", () => openCompare(chain, i)));
-        seq.appendChild(buildPlate(item));
-      });
-      section.appendChild(seq);
-    }
-    return section;
   }
 
   /* ---------- sequence, no words ---------- */
@@ -528,148 +499,279 @@
     });
   }
 
-  /* ---------- chain index, under the legend ---------- */
-  function buildIndex(groups) {
-    const slot = document.getElementById("chain-index");
-    const total = groups.reduce((n, g) => n + g.chains.length, 0);
-    if (!slot || !total) return;
-    slot.innerHTML = "";
-    slot.appendChild(el("p", "block-label", `Chains · ${total}`));
-    const wrap = el("div", "chain-index-legs");
-    groups.forEach((g, gi) => {
-      if (!g.chains.length) return;
-      const col = el("div", "ci-leg");
-      col.dataset.leg = g.id;
-      const head = el("a", "ci-leg-name");
-      head.href = "#leg-" + g.id;
-      head.textContent = g.name ? `${gi + 1} · ${g.name}` : g.title;
-      col.appendChild(head);
-      const ol = el("ol", "chain-index-list");
-      g.chains.forEach(c => {
-        const li = el("li", "ci-item ci-" + c.relationship);
-        li.dataset.rel = c.relationship;
-        const a = el("a");
-        a.href = "#chain-" + slug(c.title || c.items[0].id);
-        a.appendChild(el("span", "ci-mark"));
-        a.appendChild(el("span", "ci-title", c.title));
-        a.appendChild(el("span", "ci-count", String(c.items.length)));
-        li.appendChild(a);
-        ol.appendChild(li);
-      });
-      col.appendChild(ol);
-      wrap.appendChild(col);
-    });
-    slot.appendChild(wrap);
+  /* ============================================================
+     JOURNEY ROUTER (Nov 2026)
+     The log reads as pages instead of one long scroll. Every view
+     has its own link:
+       #/                     start: the legs and the chain index
+       #/leg/<id>             a leg's opener and its chains
+       #/chain/<slug>[/<n>]   one chain, one version at a time
+       #/last-stop            the ending
+       #/log[/<tab>]          everything outside the legs
+     Old links (#chain-…, #leg-…, #last-stop, #show-…) still land in
+     the right place.
+     ============================================================ */
+
+  const JOURNEY = typeof journey !== "undefined" ? journey : null;
+  const C = typeof chains !== "undefined" ? chains : [];
+  const S = typeof sequences !== "undefined" ? sequences : [];
+  const G = typeof grids !== "undefined" ? grids : [];
+  const X = typeof crops !== "undefined" ? crops : [];
+  const I = typeof isolatedCaptures !== "undefined" ? isolatedCaptures : [];
+  const O = typeof outOfScope !== "undefined" ? outOfScope : [];
+
+  function chainSlug(c) { return slug(c.title || c.items[0].id); }
+  function chainHref(c, n) { return "#/chain/" + chainSlug(c) + (n && n > 1 ? "/" + n : ""); }
+
+  function chainStartDate(chain) {
+    return chain.items.reduce((min, it) => (it.date < min ? it.date : min), chain.items[0].date);
   }
 
-  /* ---------- journey: legs, openers and off-ramps ---------- */
-  const JOURNEY = typeof journey !== "undefined" ? journey : null;
-
   // Splits chains into legs in journey order. Anything not listed goes to "unplaced".
-  function groupChains(C) {
+  function groupChains() {
     const byTitle = new Map(C.map(c => [c.title, c]));
     const used = new Set();
     const groups = [];
     if (JOURNEY) {
       JOURNEY.legs.forEach(leg => {
-        const chains = leg.chains.map(t => byTitle.get(t)).filter(Boolean);
-        chains.forEach(c => used.add(c));
-        groups.push({ id: leg.id, name: leg.name, title: leg.title, opener: leg.opener, chains });
+        const list = leg.chains.map(t => byTitle.get(t)).filter(Boolean);
+        list.forEach(c => used.add(c));
+        groups.push({ id: leg.id, name: leg.name, title: leg.title, opener: leg.opener, chains: list });
       });
     }
     const rest = C.filter(c => !used.has(c)).sort((a, b) => chainStartDate(b).localeCompare(chainStartDate(a)));
-    if (rest.length) {
-      const u = (JOURNEY && JOURNEY.unplaced) || {};
-      groups.push({ id: "unplaced", name: null, title: JOURNEY ? (u.title || "Not placed in a leg yet") : null, opener: u.note ? [u.note] : null, chains: rest, unplaced: true });
-    }
+    const u = (JOURNEY && JOURNEY.unplaced) || {};
+    groups.push({ id: "unplaced", name: null, title: u.title || "Not placed in a leg yet", opener: u.note ? [u.note] : null, chains: rest, unplaced: true });
     return groups;
   }
 
-  function buildLegIntro(g, n, total) {
-    const s = el("section", "leg-intro" + (g.unplaced ? " is-unplaced" : ""));
-    s.id = "leg-" + g.id;
-    s.dataset.leg = g.id;
-    if (g.name) s.appendChild(el("p", "leg-label", `Leg ${n} of ${total} · ${g.name}`));
-    if (g.title) s.appendChild(el("h2", "leg-title", g.title));
-    (g.opener || []).forEach(p => s.appendChild(el("p", "leg-opener", p)));
-    return s;
+  const GROUPS = groupChains();
+  const LEGS = GROUPS.filter(g => !g.unplaced && g.chains.length);
+  const UNPLACED = GROUPS.find(g => g.unplaced);
+  const JOURNEY_CHAINS = LEGS.flatMap(g => g.chains);
+
+  function groupOf(chain) { return GROUPS.find(g => g.chains.includes(chain)); }
+  function findChain(s) { return C.find(c => chainSlug(c) === s); }
+
+  const ALL = [];
+  C.forEach(c => ALL.push(...c.items));
+  S.forEach(s => ALL.push(...s.items));
+  G.forEach(g => ALL.push(...g.items));
+  ALL.push(...X, ...I, ...O);
+
+  /* ---------- small shared pieces ---------- */
+  function link(cls, text, href) { const a = el("a", cls, text); a.href = href; return a; }
+
+  function pageHead(label, title, intro) {
+    const h = el("header", "view-head");
+    if (label) h.appendChild(el("p", "leg-label", label));
+    if (title) h.appendChild(el("h1", "view-title", title));
+    (intro || []).forEach(p => h.appendChild(el("p", "leg-opener", p)));
+    return h;
   }
 
-  function buildOffRamp(g, isLast) {
-    const r = (JOURNEY && (isLast && JOURNEY.offRampLast ? JOURNEY.offRampLast : JOURNEY.offRamp)) || {};
+  function thumbStrip(items, max) {
+    const row = el("div", "thumb-strip");
+    items.slice(0, max).forEach(it => {
+      const t = el("img");
+      t.src = it.image; t.alt = ""; t.loading = "lazy"; t.decoding = "async";
+      row.appendChild(t);
+    });
+    return row;
+  }
+
+  function chainCard(c, n) {
+    const a = el("a", "chain-card ci-" + c.relationship);
+    a.href = chainHref(c);
+    a.dataset.rel = c.relationship;
+    a.appendChild(thumbStrip(c.items, 4));
+    const body = el("span", "chain-card-body");
+    const top = el("span", "chain-card-top");
+    if (n) top.appendChild(el("span", "chain-card-n", String(n).padStart(2, "0")));
+    top.appendChild(el("span", `chain-tag chain-tag-${c.relationship}`, RELATIONSHIP_LABELS[c.relationship] || c.relationship));
+    body.appendChild(top);
+    body.appendChild(el("span", "chain-card-title", c.title));
+    body.appendChild(el("span", "chain-card-meta", plural(c.items.length, "version")));
+    a.appendChild(body);
+    return a;
+  }
+
+  // Previous / next across the whole journey: leg opener → its chains → next leg … → last stop.
+  function journeySteps() {
+    const steps = [{ href: "#/", label: "Start" }];
+    LEGS.forEach((g, gi) => {
+      steps.push({ href: "#/leg/" + g.id, label: `Leg ${gi + 1} · ${g.name}` });
+      g.chains.forEach(c => steps.push({ href: chainHref(c), label: c.title, chain: c }));
+    });
+    steps.push({ href: "#/last-stop", label: "The last stop" });
+    return steps;
+  }
+  const STEPS = journeySteps();
+
+  function pager(prev, next) {
+    const nav = el("nav", "pager");
+    nav.setAttribute("aria-label", "Journey");
+    if (prev) {
+      const a = link("pager-link pager-prev", "", prev.href);
+      a.appendChild(el("span", "pager-dir", "← Previous"));
+      a.appendChild(el("span", "pager-label", prev.label));
+      nav.appendChild(a);
+    } else nav.appendChild(el("span"));
+    if (next) {
+      const a = link("pager-link pager-next", "", next.href);
+      a.appendChild(el("span", "pager-dir", "Next →"));
+      a.appendChild(el("span", "pager-label", next.label));
+      nav.appendChild(a);
+    }
+    return nav;
+  }
+
+  function stepPager(href) {
+    const i = STEPS.findIndex(s => s.href === href);
+    return pager(i > 0 ? STEPS[i - 1] : null, i >= 0 && i < STEPS.length - 1 ? STEPS[i + 1] : null);
+  }
+
+  function offRamp(isLastLeg) {
+    const r = (JOURNEY && (isLastLeg && JOURNEY.offRampLast ? JOURNEY.offRampLast : JOURNEY.offRamp)) || {};
     const d = el("div", "off-ramp");
-    d.dataset.leg = g.id;
-    const a = el("a", "off-ramp-link", r.link || "Take me to the last stop");
-    a.href = "#last-stop";
-    d.appendChild(a);
+    d.appendChild(link("off-ramp-link", r.link || "Take me to the last stop", "#/last-stop"));
     if (r.note) d.appendChild(el("p", "off-ramp-note", r.note));
     return d;
   }
 
-  /* ---------- filters: the legend tags are buttons ---------- */
-  const FILTER_MATCH = {
-    revised: rel => rel === "revised" || rel === "both",
-    contested: rel => rel === "contested" || rel === "both",
-    both: rel => rel === "both",
-    isolated: () => false
-  };
-  const FILTER_LABELS = { revised: "revised", contested: "contested", both: "revised + contested", isolated: "isolated" };
-
-  function applyFilter(f, counts) {
-    const show = (node, yes) => { if (node) node.hidden = !yes; };
-    document.querySelectorAll("#log .chain").forEach(s => show(s, !f || FILTER_MATCH[f](s.dataset.rel)));
-    document.querySelectorAll("#chain-index .ci-item").forEach(s => show(s, !f || FILTER_MATCH[f](s.dataset.rel)));
-    show(document.querySelector("#log .isolated-section"), !f || f === "isolated");
-    document.querySelectorAll("#log .sequence-block, #log .out-section, #log .last-stop, #log .off-ramp").forEach(s => show(s, !f));
-    // a leg's opener shows only while at least one of its chains is showing
-    document.querySelectorAll("#log .leg-intro").forEach(s => {
-      const any = [...document.querySelectorAll(`#log .chain[data-leg="${s.dataset.leg}"]`)].some(c => !c.hidden);
-      show(s, any);
+  // Dots for every chain in the journey, grouped by leg. The current one is lit.
+  function journeyMap(current) {
+    const wrap = el("nav", "journey-map");
+    wrap.setAttribute("aria-label", "Where you are in the journey");
+    LEGS.forEach((g, gi) => {
+      const leg = el("div", "jm-leg" + (current && g.chains.includes(current) ? " is-here" : ""));
+      leg.appendChild(link("jm-leg-name", `${gi + 1} · ${g.name}`, "#/leg/" + g.id));
+      const dots = el("div", "jm-dots");
+      g.chains.forEach(c => {
+        const a = link("jm-dot ci-" + c.relationship + (c === current ? " is-current" : ""), "", chainHref(c));
+        a.setAttribute("aria-label", c.title);
+        a.title = c.title;
+        if (c === current) a.setAttribute("aria-current", "page");
+        dots.appendChild(a);
+      });
+      leg.appendChild(dots);
+      wrap.appendChild(leg);
     });
-    document.querySelectorAll("#chain-index .ci-leg").forEach(col => show(col, [...col.querySelectorAll(".ci-item")].some(i => !i.hidden)));
-    document.querySelectorAll(".legend [data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === f)));
-    const status = document.getElementById("filter-status");
-    if (status) {
-      status.innerHTML = "";
-      status.hidden = !f;
-      if (f) {
-        const n = counts[f];
-        const what = f === "isolated" ? plural(n, "isolated capture") : `${plural(n, "chain")} tagged ${FILTER_LABELS[f]}`;
-        status.appendChild(el("span", null, `Showing ${what}. `));
-        const all = el("button", "inline-link link-btn", "Show everything");
-        all.type = "button";
-        all.addEventListener("click", () => setFilter(null, counts));
-        status.appendChild(all);
-      }
+    const end = link("jm-end", "Last stop", "#/last-stop");
+    wrap.appendChild(end);
+    return wrap;
+  }
+
+  /* ---------- view: start ---------- */
+  function viewStart(view) {
+    const legsWrap = el("section", "leg-cards");
+    legsWrap.appendChild(el("p", "block-label", `The journey · ${LEGS.length} legs · ${JOURNEY_CHAINS.length} chains`));
+    const grid = el("div", "leg-card-grid");
+    LEGS.forEach((g, gi) => {
+      const a = link("leg-card", "", "#/leg/" + g.id);
+      a.appendChild(el("span", "leg-label", `Leg ${gi + 1} · ${g.name}`));
+      a.appendChild(el("span", "leg-card-title", g.title));
+      a.appendChild(thumbStrip(g.chains.map(c => c.items[0]), 5));
+      a.appendChild(el("span", "chain-card-meta", plural(g.chains.length, "chain")));
+      grid.appendChild(a);
+    });
+    legsWrap.appendChild(grid);
+    const actions = el("div", "start-actions");
+    if (LEGS.length) actions.appendChild(link("start-btn", "Start the journey →", "#/leg/" + LEGS[0].id));
+    actions.appendChild(link("inline-link", "Skip to the last stop", "#/last-stop"));
+    actions.appendChild(link("inline-link", "Open the log", "#/log"));
+    legsWrap.appendChild(actions);
+    const slot = document.getElementById("journey-start") || view;
+    slot.replaceChildren(legsWrap);
+  }
+
+  /* ---------- view: a leg ---------- */
+  function viewLeg(view, id) {
+    const gi = LEGS.findIndex(g => g.id === id);
+    if (gi < 0) return viewStart(view);
+    const g = LEGS[gi];
+    view.appendChild(journeyMap(null));
+    view.appendChild(pageHead(`Leg ${gi + 1} of ${LEGS.length} · ${g.name}`, g.title, g.opener));
+    const list = el("div", "chain-card-list");
+    g.chains.forEach((c, i) => list.appendChild(chainCard(c, i + 1)));
+    view.appendChild(list);
+    const go = el("div", "start-actions");
+    if (g.chains.length) go.appendChild(link("start-btn", `Begin with ${g.chains[0].title} →`, chainHref(g.chains[0])));
+    view.appendChild(go);
+    view.appendChild(stepPager("#/leg/" + g.id));
+  }
+
+  /* ---------- view: one chain, one version at a time ---------- */
+  function viewChain(view, s, n) {
+    const chain = findChain(s);
+    if (!chain) return viewStart(view);
+    const g = groupOf(chain);
+    const total = chain.items.length;
+    const v = Math.min(Math.max(1, n || 1), total);
+    const it = chain.items[v - 1];
+
+    if (g && !g.unplaced) view.appendChild(journeyMap(chain));
+
+    const section = el("section", "chain chain-" + chain.relationship + " chain-page");
+    section.dataset.rel = chain.relationship;
+    const crumbs = el("p", "leg-label");
+    if (g && !g.unplaced) {
+      const gi = LEGS.indexOf(g);
+      crumbs.appendChild(link("crumb", `Leg ${gi + 1} · ${g.name}`, "#/leg/" + g.id));
+      crumbs.appendChild(document.createTextNode(` · Chain ${g.chains.indexOf(chain) + 1} of ${g.chains.length}`));
+    } else if (g) {
+      crumbs.appendChild(link("crumb", "Log · " + g.title, "#/log/unplaced"));
+      crumbs.appendChild(document.createTextNode(` · ${g.chains.indexOf(chain) + 1} of ${g.chains.length}`));
     }
-    requestAnimationFrame(layoutAll);
+    section.appendChild(crumbs);
+    const header = el("div", "chain-header");
+    header.appendChild(el("span", `chain-tag chain-tag-${chain.relationship}`, RELATIONSHIP_LABELS[chain.relationship] || chain.relationship));
+    if (chain.title) header.appendChild(el("h1", "chain-title", chain.title));
+    section.appendChild(header);
+    if (chain.divergencePoint) section.appendChild(el("p", "chain-divergence", `Diverges on: ${chain.divergencePoint}`));
+    if (chain.note) section.appendChild(el("p", "chain-note", chain.note));
+    if (total > 1) section.appendChild(buildOverview(chain, v));
+
+    // the version in view
+    const stage = el("div", "version-stage");
+    stage.id = "version";
+    const vbar = el("div", "version-bar");
+    const prevV = el("a", "compare-btn version-prev", "← Earlier");
+    const nextV = el("a", "compare-btn version-next", "Next →");
+    if (v > 1) prevV.href = chainHref(chain, v - 1); else prevV.setAttribute("aria-disabled", "true");
+    if (v < total) nextV.href = chainHref(chain, v + 1); else nextV.setAttribute("aria-disabled", "true");
+    vbar.appendChild(prevV);
+    vbar.appendChild(el("span", "version-count block-label", `Version ${v} of ${total}`));
+    vbar.appendChild(nextV);
+    stage.appendChild(vbar);
+    if (v > 1 && it.change) stage.appendChild(buildConnector(it.change, it.role === "contests", () => openCompare(chain, v - 1)));
+    stage.appendChild(buildPlate(it));
+    if (total > 1) {
+      const vbar2 = vbar.cloneNode(true);
+      vbar2.classList.add("is-bottom");
+      stage.appendChild(vbar2);
+    }
+    section.appendChild(stage);
+    view.appendChild(section);
+
+    if (g && !g.unplaced) {
+      const lastInLeg = g.chains[g.chains.length - 1] === chain;
+      if (lastInLeg && LEGS.indexOf(g) < LEGS.length - 1) view.appendChild(offRamp(false));
+      view.appendChild(stepPager(chainHref(chain)));
+    } else if (g) {
+      const i = g.chains.indexOf(chain);
+      const prev = i > 0 ? { href: chainHref(g.chains[i - 1]), label: g.chains[i - 1].title } : { href: "#/log/unplaced", label: "Back to the log" };
+      const next = i < g.chains.length - 1 ? { href: chainHref(g.chains[i + 1]), label: g.chains[i + 1].title } : { href: "#/log/unplaced", label: "Back to the log" };
+      view.appendChild(pager(prev, next));
+    }
   }
 
-  let currentFilter = null;
-  function setFilter(f, counts) {
-    currentFilter = currentFilter === f ? null : f;
-    applyFilter(currentFilter, counts);
-    try { history.replaceState(null, "", currentFilter ? "#show-" + currentFilter : location.pathname + location.search); } catch (e) {}
+  /* ---------- view: the last stop ---------- */
+  function median(nums) {
+    const a = nums.slice().sort((x, y) => x - y), m = Math.floor(a.length / 2);
+    return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2);
   }
 
-  function wireFilters(C, isolatedCount) {
-    const counts = {
-      revised: C.filter(c => FILTER_MATCH.revised(c.relationship)).length,
-      contested: C.filter(c => FILTER_MATCH.contested(c.relationship)).length,
-      both: C.filter(c => FILTER_MATCH.both(c.relationship)).length,
-      isolated: isolatedCount
-    };
-    document.querySelectorAll(".legend [data-filter]").forEach(b => {
-      const f = b.dataset.filter;
-      const ct = b.querySelector(".tag-count");
-      if (ct) ct.textContent = String(counts[f]);
-      b.addEventListener("click", () => setFilter(f, counts));
-    });
-    const m = location.hash.match(/^#show-(revised|contested|both|isolated)$/);
-    if (m) { currentFilter = m[1]; applyFilter(currentFilter, counts); }
-  }
-
-  /* ---------- the last stop: how all of it reached me ---------- */
   function platformOf(it) {
     const f = (it.record && it.record.format) || "", s = (it.record && it.record.source) || "";
     if (/^Apple News/.test(f) || /Apple News/.test(s)) return "Apple News";
@@ -680,22 +782,17 @@
     return "Other";
   }
 
-  function median(nums) {
-    const a = nums.slice().sort((x, y) => x - y), m = Math.floor(a.length / 2);
-    return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2);
-  }
-
-  function buildLastStop(all, C) {
+  function buildLastStop() {
     const sec = el("section", "last-stop");
     sec.id = "last-stop";
-    sec.appendChild(el("h2", null, "The last stop"));
+    sec.appendChild(el("h1", "view-title", "The last stop"));
     sec.appendChild(el("p", "isolated-note",
-      `Every chain on this log ends with me. Each version here is the one that reached me, one reader${READER.place ? " in the " + READER.place : ""}. Here's how all ${all.length} captures got to me.`));
+      `Every chain on this log ends with me. Each version here is the one that reached me, one reader${READER.place ? " in the " + READER.place : ""}. Here's how all ${ALL.length} captures got to me.`));
 
     const tally = {};
-    all.forEach(it => { const p = platformOf(it); tally[p] = (tally[p] || 0) + 1; });
+    ALL.forEach(it => { const p = platformOf(it); tally[p] = (tally[p] || 0) + 1; });
     const rows = Object.entries(tally).sort((a, b) => b[1] - a[1]);
-    const max = rows[0][1];
+    const max = rows.length ? rows[0][1] : 1;
     const list = el("ul", "tally");
     rows.forEach(([name, n]) => {
       const li = el("li", "tally-row");
@@ -738,93 +835,311 @@
     const E = JOURNEY && JOURNEY.ending;
     if (E) {
       const box = el("div", "stop-ending");
-      if (E.title) box.appendChild(el("h3", "stop-ending-title", E.title));
+      if (E.title) box.appendChild(el("h2", "stop-ending-title", E.title));
       (E.text || []).forEach(t => box.appendChild(el("p", null, t)));
       sec.appendChild(box);
     }
     return sec;
   }
 
-  function chainStartDate(chain) {
-    return chain.items.reduce((min, it) => (it.date < min ? it.date : min), chain.items[0].date);
+  function viewLastStop(view) {
+    view.appendChild(journeyMap(null));
+    view.appendChild(buildLastStop());
+    const actions = el("div", "start-actions");
+    actions.appendChild(link("start-btn", "Back to the start", "#/"));
+    actions.appendChild(link("inline-link", "Open the log", "#/log"));
+    view.appendChild(actions);
   }
 
-  function render() {
-    const log = document.getElementById("log");
-    log.innerHTML = "";
-    const C = typeof chains !== "undefined" ? chains : [];
-    const S = typeof sequences !== "undefined" ? sequences : [];
-    const G = typeof grids !== "undefined" ? grids : [];
-    const X = typeof crops !== "undefined" ? crops : [];
-    const I = typeof isolatedCaptures !== "undefined" ? isolatedCaptures : [];
-    const O = typeof outOfScope !== "undefined" ? outOfScope : [];
+  /* ---------- view: the log (everything outside the legs) ---------- */
+  const byNewest = (a, b) => b.date.localeCompare(a.date);
+  const LOG_TABS = [
+    { id: "unplaced", label: "Not placed yet", count: () => UNPLACED.chains.length },
+    { id: "isolated", label: "Isolated", count: () => I.length },
+    { id: "grids", label: "Grids", count: () => G.length },
+    { id: "crops", label: "Crops", count: () => X.length },
+    { id: "sequence", label: "Sequence", count: () => S.length },
+    { id: "out", label: "Out of scope", count: () => O.length }
+  ].filter(t => t.count() > 0);
 
-    if (![C, S, G, X, I, O].some(a => a && a.length)) {
-      log.innerHTML = "<p class='empty'>No captures yet.</p>";
+  function viewLog(view, tab) {
+    const t = LOG_TABS.find(x => x.id === tab) || LOG_TABS[0];
+    view.appendChild(pageHead("The log", "Everything outside the legs", [
+      "This is where captures wait. New chains sit here until I decide which leg they belong to. Isolated captures haven't linked to another version yet. I keep them instead of throwing them out, in case a link turns up later."
+    ]));
+    const tabs = el("nav", "log-tabs");
+    tabs.setAttribute("aria-label", "Log sections");
+    LOG_TABS.forEach(x => {
+      const a = link("log-tab", "", "#/log/" + x.id);
+      a.appendChild(document.createTextNode(x.label + " "));
+      a.appendChild(el("span", "tag-count", String(x.count())));
+      if (x === t) a.setAttribute("aria-current", "page");
+      tabs.appendChild(a);
+    });
+    view.appendChild(tabs);
+    const panel = el("section", "log-panel");
+    view.appendChild(panel);
+
+    if (!t) { panel.appendChild(el("p", "empty", "Nothing here yet.")); return; }
+    if (t.id === "unplaced") {
+      if (UNPLACED.opener) UNPLACED.opener.forEach(p => panel.appendChild(el("p", "isolated-note", p)));
+      const list = el("div", "chain-card-list");
+      UNPLACED.chains.forEach(c => list.appendChild(chainCard(c)));
+      panel.appendChild(list);
+    } else if (t.id === "isolated") {
+      panel.appendChild(el("p", "isolated-note", "I've logged these, but I haven't found a linked version yet. Each one gets a few words inside the frame. Tap one to open it."));
+      panel.appendChild(thumbGallery(I.slice().sort(byNewest), buildWordsCard));
+    } else if (t.id === "grids") {
+      panel.appendChild(el("p", "isolated-note", "When a few isolated captures make a pattern together, they're annotated as a group, with one caption for the pile."));
+      G.forEach(g => panel.appendChild(buildGrid(g)));
+    } else if (t.id === "crops") {
+      panel.appendChild(el("p", "isolated-note", "When the claim is all in one line, I show the whole capture small and the detail enlarged."));
+      const cropWrap = el("div", "crop-list");
+      X.slice().sort(byNewest).forEach(x => cropWrap.appendChild(buildCrop(x)));
+      panel.appendChild(cropWrap);
+    } else if (t.id === "sequence") {
+      S.forEach(s => panel.appendChild(buildSequence(s)));
+    } else if (t.id === "out") {
+      panel.appendChild(el("p", "isolated-note", "I kept these on file, but they're outside the argument. They get the plain caption on purpose. Tap one to open it."));
+      panel.appendChild(thumbGallery(O, buildPlainCard));
+    }
+  }
+
+  /* ---------- thumbnail gallery + viewer ---------- */
+  let viewer, viewerState = null;
+
+  function thumbGallery(items, builder) {
+    const grid = el("ul", "gallery");
+    items.forEach((it, i) => {
+      const li = el("li");
+      const b = el("button", "gallery-item");
+      b.type = "button";
+      const t = el("img");
+      t.src = it.image; t.alt = ""; t.loading = "lazy"; t.decoding = "async";
+      b.appendChild(t);
+      b.appendChild(el("span", "ov-date", formatDate(it.date)));
+      b.appendChild(el("span", "ov-source", it.record.source));
+      b.setAttribute("aria-label", `${it.record.source}, ${formatDate(it.date)}. Open it.`);
+      b.addEventListener("click", () => openViewer(items, i, builder));
+      li.appendChild(b);
+      grid.appendChild(li);
+    });
+    return grid;
+  }
+
+  function renderViewer() {
+    const { items, i, builder } = viewerState;
+    viewer.querySelector(".cmp-count").textContent = `${i + 1} of ${items.length}`;
+    const body = viewer.querySelector(".cmp-body");
+    body.replaceChildren(builder(items[i]));
+    body.querySelectorAll("img").forEach(x => (x.loading = "eager"));
+    viewer.querySelector(".cmp-prev").disabled = i <= 0;
+    viewer.querySelector(".cmp-next").disabled = i >= items.length - 1;
+    body.scrollTop = 0;
+  }
+
+  function openViewer(items, i, builder) {
+    if (!viewer) {
+      viewer = el("dialog", "compare viewer");
+      viewer.setAttribute("aria-label", "Capture");
+      const top = el("div", "cmp-top");
+      top.appendChild(el("span", "cmp-count block-label"));
+      const close = el("button", "cmp-close", "Close"); close.type = "button";
+      close.addEventListener("click", () => viewer.close());
+      top.appendChild(close);
+      viewer.appendChild(top);
+      viewer.appendChild(el("div", "cmp-body"));
+      const foot = el("div", "cmp-foot");
+      const nav = el("div", "cmp-nav");
+      const p = el("button", "cmp-prev compare-btn", "← Previous"); p.type = "button";
+      const n = el("button", "cmp-next compare-btn", "Next →"); n.type = "button";
+      p.addEventListener("click", () => { if (viewerState.i > 0) { viewerState.i--; renderViewer(); } });
+      n.addEventListener("click", () => { if (viewerState.i < viewerState.items.length - 1) { viewerState.i++; renderViewer(); } });
+      nav.appendChild(p); nav.appendChild(n);
+      foot.appendChild(nav);
+      viewer.appendChild(foot);
+      viewer.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") p.click();
+        if (e.key === "ArrowRight") n.click();
+      });
+      viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+      document.body.appendChild(viewer);
+    }
+    viewerState = { items, i, builder };
+    renderViewer();
+    if (typeof viewer.showModal === "function") viewer.showModal(); else viewer.setAttribute("open", "");
+  }
+
+  /* ---------- start page: chain index + filters ---------- */
+  function buildIndex() {
+    const slot = document.getElementById("chain-index");
+    if (!slot) return;
+    slot.innerHTML = "";
+    const groups = GROUPS.filter(g => g.chains.length);
+    const total = groups.reduce((n, g) => n + g.chains.length, 0);
+    slot.appendChild(el("p", "block-label", `All chains · ${total}`));
+    const wrap = el("div", "chain-index-legs");
+    groups.forEach(g => {
+      const col = el("div", "ci-leg");
+      col.dataset.leg = g.id;
+      const gi = LEGS.indexOf(g);
+      col.appendChild(link("ci-leg-name", g.unplaced ? g.title : `${gi + 1} · ${g.name}`, g.unplaced ? "#/log/unplaced" : "#/leg/" + g.id));
+      const ol = el("ol", "chain-index-list");
+      g.chains.forEach(c => {
+        const li = el("li", "ci-item ci-" + c.relationship);
+        li.dataset.rel = c.relationship;
+        const a = link(null, "", chainHref(c));
+        a.appendChild(el("span", "ci-mark"));
+        a.appendChild(el("span", "ci-title", c.title));
+        a.appendChild(el("span", "ci-count", String(c.items.length)));
+        li.appendChild(a);
+        ol.appendChild(li);
+      });
+      col.appendChild(ol);
+      wrap.appendChild(col);
+    });
+    slot.appendChild(wrap);
+  }
+
+  const FILTER_MATCH = {
+    revised: rel => rel === "revised" || rel === "both",
+    contested: rel => rel === "contested" || rel === "both",
+    both: rel => rel === "both"
+  };
+  const FILTER_LABELS = { revised: "revised", contested: "contested", both: "revised + contested" };
+  const COUNTS = {
+    revised: C.filter(c => FILTER_MATCH.revised(c.relationship)).length,
+    contested: C.filter(c => FILTER_MATCH.contested(c.relationship)).length,
+    both: C.filter(c => FILTER_MATCH.both(c.relationship)).length,
+    isolated: G.reduce((n, g) => n + g.items.length, 0) + X.length + I.length
+  };
+  let currentFilter = null;
+
+  function applyFilter(f) {
+    currentFilter = f;
+    document.querySelectorAll("#chain-index .ci-item").forEach(s => (s.hidden = !!f && !FILTER_MATCH[f](s.dataset.rel)));
+    document.querySelectorAll("#chain-index .ci-leg").forEach(col => (col.hidden = ![...col.querySelectorAll(".ci-item")].some(i => !i.hidden)));
+    document.querySelectorAll(".legend [data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === f)));
+    const status = document.getElementById("filter-status");
+    if (status) {
+      status.innerHTML = "";
+      status.hidden = !f;
+      if (f) {
+        status.appendChild(el("span", null, `Showing ${plural(COUNTS[f], "chain")} tagged ${FILTER_LABELS[f]}. `));
+        const all = el("button", "inline-link link-btn", "Show every chain");
+        all.type = "button";
+        all.addEventListener("click", () => applyFilter(null));
+        status.appendChild(all);
+      }
+    }
+  }
+
+  function wireFilters() {
+    document.querySelectorAll(".legend [data-filter]").forEach(b => {
+      const f = b.dataset.filter;
+      const ct = b.querySelector(".tag-count");
+      if (ct) ct.textContent = String(COUNTS[f]);
+      b.addEventListener("click", () => {
+        if (f === "isolated") { location.hash = "#/log/isolated"; return; }
+        applyFilter(currentFilter === f ? null : f);
+        const idx = document.getElementById("chain-index");
+        if (idx && currentFilter) idx.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  /* ---------- routing ---------- */
+  function legacy(hash) {
+    let m;
+    if ((m = hash.match(/^#chain-(.+)$/))) return "#/chain/" + m[1];
+    if ((m = hash.match(/^#leg-(.+)$/))) return m[1] === "unplaced" ? "#/log/unplaced" : "#/leg/" + m[1];
+    if (hash === "#last-stop") return "#/last-stop";
+    if (hash === "#show-isolated") return "#/log/isolated";
+    if ((m = hash.match(/^#cap-(.+)$/))) {
+      for (const c of C) {
+        const i = c.items.findIndex(it => slug(it.id) === m[1]);
+        if (i >= 0) return chainHref(c, i + 1);
+      }
+    }
+    return null;
+  }
+
+  let lastRoute = null;
+
+  function route() {
+    const hash = location.hash || "#/";
+    const old = legacy(hash);
+    if (old) { location.replace(old); return; }
+    let filterFromHash = null;
+    const fm = hash.match(/^#show-(revised|contested|both)$/);
+    if (fm) filterFromHash = fm[1];
+
+    const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+    const kind = fm ? "" : (parts[0] || "");
+    const view = document.getElementById("log");
+    const header = document.querySelector(".site-header");
+    view.innerHTML = "";
+    document.body.dataset.view = kind || "start";
+
+    if (kind === "leg") viewLeg(view, parts[1]);
+    else if (kind === "chain") viewChain(view, parts[1], parseInt(parts[2], 10));
+    else if (kind === "last-stop") viewLastStop(view);
+    else if (kind === "log") viewLog(view, parts[1]);
+    else viewStart(view);
+
+    const isStart = document.body.dataset.view === "start";
+    if (header) header.hidden = !isStart;
+    document.querySelectorAll(".site-nav a[data-nav]").forEach(a => {
+      const on = (a.dataset.nav === "log" && kind === "log") || (a.dataset.nav === "journey" && kind !== "log");
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (isStart && filterFromHash) applyFilter(filterFromHash);
+
+    // Titles for the tab and for screen readers
+    const h = view.querySelector("h1");
+    document.title = h && !isStart ? `${h.textContent} · Signal Drift` : "Signal Drift";
+
+    // A new chain or page starts at the top. Stepping through versions
+    // keeps the overview in place and brings the version into view.
+    const sameChain = kind === "chain" && lastRoute && lastRoute[0] === "chain" && lastRoute[1] === parts[1];
+    if (sameChain) {
+      const stage = document.getElementById("version");
+      if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: "start" });
+    } else {
+      window.scrollTo(0, 0);
+    }
+    lastRoute = [kind, parts[1]];
+
+    // keep the version in view lit in the thread strip
+    const row = view.querySelector(".overview-row"), cur = view.querySelector(".ov-step.is-current");
+    if (row && cur) row.scrollLeft = Math.max(0, cur.offsetLeft - row.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2);
+
+    view.querySelectorAll(".plate img").forEach(i => i.addEventListener("load", layoutAll, { once: true }));
+    requestAnimationFrame(layoutAll);
+    document.dispatchEvent(new CustomEvent("signaldrift:render"));
+  }
+
+  function init() {
+    if (!ALL.length) {
+      document.getElementById("log").innerHTML = "<p class='empty'>No captures yet.</p>";
       return;
     }
-
-    const groups = groupChains(C);
-    const legCount = groups.filter(g => !g.unplaced).length;
-    groups.forEach((g, gi) => {
-      if (!g.chains.length) return;
-      if (JOURNEY) log.appendChild(buildLegIntro(g, gi + 1, legCount));
-      g.chains.forEach(c => {
-        const sec = buildChainSection(c);
-        sec.dataset.leg = g.id;
-        log.appendChild(sec);
-      });
-      if (JOURNEY && !g.unplaced) log.appendChild(buildOffRamp(g, gi === legCount - 1));
-    });
-    buildIndex(groups);
-    S.forEach(s => log.appendChild(buildSequence(s)));
-
-    if (G.length || X.length || I.length) {
-      const sec = el("section", "isolated-section");
-      sec.appendChild(el("h2", null, "Isolated captures"));
-      sec.appendChild(el("p", "isolated-note", "I've logged these, but I haven't found a linked version yet. When a few of them make a pattern together, they're annotated as a group. Single captures get a few words inside the frame, or an enlarged detail when the claim is all in one line."));
-      G.forEach(g => sec.appendChild(buildGrid(g)));
-      if (X.length) {
-        const cropWrap = el("div", "crop-list");
-        X.slice().sort((a, b) => b.date.localeCompare(a.date)).forEach(x => cropWrap.appendChild(buildCrop(x)));
-        sec.appendChild(cropWrap);
-      }
-      if (I.length) {
-        const grid = el("div", "isolated-grid");
-        I.slice().sort((a, b) => b.date.localeCompare(a.date)).forEach(i => grid.appendChild(buildWordsCard(i)));
-        sec.appendChild(grid);
-      }
-      log.appendChild(sec);
-    }
-
-    if (O.length) {
-      const sec = el("section", "out-section");
-      sec.appendChild(el("h2", null, "Out of scope"));
-      sec.appendChild(el("p", "isolated-note", "I kept these on file, but they're outside the argument. They get the plain caption on purpose."));
-      const grid = el("div", "isolated-grid");
-      O.forEach(o => grid.appendChild(buildPlainCard(o)));
-      sec.appendChild(grid);
-      log.appendChild(sec);
-    }
-
-    const all = [];
-    C.forEach(c => all.push(...c.items));
-    S.forEach(s => all.push(...s.items));
-    G.forEach(g => all.push(...g.items));
-    all.push(...X, ...I, ...O);
-    log.appendChild(buildLastStop(all, C));
-
-    const isolatedCount = G.reduce((n, g) => n + g.items.length, 0) + X.length + I.length;
-    wireFilters(C, isolatedCount);
-
-    // lay out once images have real heights, and again on resize
-    document.querySelectorAll(".plate img").forEach(i => i.addEventListener("load", layoutAll, { once: true }));
+    buildIndex();
+    wireFilters();
+    window.addEventListener("hashchange", route);
     let t;
     window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(layoutAll, 120); });
     window.addEventListener("load", layoutAll);
-    requestAnimationFrame(layoutAll);
+    // arrow keys step through versions on a chain page
+    document.addEventListener("keydown", e => {
+      if (document.body.dataset.view !== "chain" || e.target.closest("input, textarea, dialog") || e.metaKey || e.ctrlKey || e.altKey) return;
+      const sel = e.key === "ArrowLeft" ? ".version-prev" : e.key === "ArrowRight" ? ".version-next" : null;
+      const a = sel && document.querySelector(sel + "[href]");
+      if (a) { e.preventDefault(); location.hash = a.getAttribute("href"); }
+    });
+    route();
   }
 
   window.SignalDriftLayout = () => layoutAll();
-  render();
+  init();
 })();

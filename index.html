@@ -13,7 +13,8 @@
 
 <nav class="site-nav" aria-label="Site">
   <div class="site-nav-inner">
-    <a href="index.html" aria-current="page">Log</a>
+    <a href="index.html#/" data-nav="journey" aria-current="page">Journey</a>
+    <a href="index.html#/log" data-nav="log">Log</a>
     <a href="vision.html">Vision Statement</a>
     <a href="method.html">Method</a>
   </div>
@@ -34,19 +35,20 @@
     <a class="inline-link" href="method.html">Method</a> page explains how the annotations
     work and why they don't all look the same.
   </p>
+  <div id="journey-start"></div>
   <div class="legend" role="group" aria-label="Show only">
     <span class="legend-item"><button type="button" class="tag chain-tag-revised" data-filter="revised" aria-pressed="false">Revised <span class="tag-count"></span></button> the story's shape changed as it moved. Details got simplified, dropped or updated.</span>
     <span class="legend-item"><button type="button" class="tag chain-tag-contested" data-filter="contested" aria-pressed="false">Contested <span class="tag-count"></span></button> two versions disagree about which facts are true in the first place</span>
     <span class="legend-item"><button type="button" class="tag chain-tag-both" data-filter="both" aria-pressed="false">Revised + Contested <span class="tag-count"></span></button> both are happening in the same chain</span>
     <span class="legend-item"><button type="button" class="tag tag-isolated" data-filter="isolated" aria-pressed="false">Isolated <span class="tag-count"></span></button> logged, but I haven't found a linked version yet</span>
   </div>
-  <p class="legend-hint">Tap a tag to see only those. Tap it again to see everything.</p>
+  <p class="legend-hint">Tap a tag to see only those chains. Isolated opens the log.</p>
   <p id="filter-status" class="filter-status" role="status" hidden></p>
   <nav id="chain-index" class="chain-index" aria-label="Chains"></nav>
 </header>
 
 <main id="log">
-  <!-- Week sections are generated here by app.js from entries.js -->
+  <!-- Each page of the journey is drawn here by app.js from entries.js and journey.js -->
 </main>
 
 <footer class="site-footer">

@@ -48,17 +48,17 @@ const chains = [
           {
             "x": 30,
             "y": 27,
-            "note": "Counted as “fatal cases” in the headline. The body says “deaths.”"
+            "note": "The headline calls them “fatal cases.” The story underneath calls them deaths. It's the same two people, but the headline keeps a little distance."
           },
           {
             "x": 19,
             "y": 49,
-            "note": "Published 9:40 am. I captured it at 2:04 pm the same day."
+            "note": "It went up at 9:40 in the morning. It reached me at 2:04 that afternoon."
           },
           {
             "x": 40,
             "y": 83,
-            "note": "“Linked to measles.” Watch that phrase shift in the captures below."
+            "note": "“Linked to measles.” Keep an eye on that phrase. It keeps changing as the story moves."
           }
         ],
         "change": null
@@ -82,20 +82,20 @@ const chains = [
           {
             "x": 50,
             "y": 31,
-            "note": "Now “measles-related” deaths."
+            "note": "Now they're “measles-related” deaths."
           },
           {
             "x": 46,
             "y": 76,
-            "note": "“Measles-associated.” A third wording in two days, and the first capture that names the county."
+            "note": "“Measles-associated.” That's the third way of saying it in two days. It's also the first time I see the county named."
           },
           {
             "x": 40,
             "y": 87,
-            "note": "Same outlet as the capture above. The count hasn't changed. The wording has."
+            "note": "Same outlet, same two deaths. Only the wording moved."
           }
         ],
-        "change": "Point of change: “fatal cases” becomes “measles-related” and then “measles-associated” deaths. The number holds at two. The certainty in the wording softens."
+        "change": "Point of change: the number stays at two, but the words around it keep shifting. “Fatal cases” becomes “measles-related,” then “measles-associated.” Each one sounds a little less sure."
       },
       {
         "id": "IMG_0578",
@@ -116,20 +116,20 @@ const chains = [
           {
             "x": 33,
             "y": 25,
-            "note": "Posted the evening after the explainer."
+            "note": "This went up the evening after the explainer."
           },
           {
             "x": 65,
             "y": 33,
-            "note": "The official version: the scare is the story."
+            "note": "Here, the official message is that the scare is the real story."
           },
           {
             "x": 48,
             "y": 44,
-            "note": "No count and no county. The dispute is about whether any of it can be checked."
+            "note": "There's no count and no county. By then, two deaths had been reported, and this version is arguing about whether any of it can be trusted."
           }
         ],
-        "change": "Diverges: this version doesn't dispute the deaths on their own terms. It disputes the coverage itself. It's commentary on the rising measles coverage, not on Pennsylvania by name."
+        "change": "Diverges: this one doesn't argue with the deaths. It argues with the coverage. It's talking about measles coverage in general, not Pennsylvania by name."
       },
       {
         "id": "IMG_0828",
@@ -150,20 +150,20 @@ const chains = [
           {
             "x": 50,
             "y": 61,
-            "note": "The deaths get a family."
+            "note": "This is where the numbers become a family. A mother lost her baby, and the family is telling their story."
           },
           {
             "x": 71,
             "y": 77,
-            "note": "“Controversy.” The first capture that names a dispute inside Pennsylvania."
+            "note": "“Controversy.” Her loss is now sitting in the middle of a fight inside Pennsylvania."
           },
           {
             "x": 50,
             "y": 91,
-            "note": "No masthead in frame. I can't name the outlet from this capture alone."
+            "note": "There's no masthead in the frame, so I can't tell you who published this from the capture alone."
           }
         ],
-        "change": "Point of change: a count becomes one family's story, and the word “controversy” shows up for the first time."
+        "change": "Point of change: for the first time, there's a person at the center of this. The count becomes a mother who lost her newborn son. It's also the first time I see the word “controversy.”"
       },
       {
         "id": "IMG_0695",
@@ -184,20 +184,20 @@ const chains = [
           {
             "x": 48,
             "y": 28,
-            "note": "A newborn, not a number."
+            "note": "Here he's a newborn, not a number in a count."
           },
           {
             "x": 45,
             "y": 40,
-            "note": "Two public offices, two findings. The coroner and the state disagree."
+            "note": "The coroner and the state are two public offices with two different findings, about the same child."
           },
           {
             "x": 40,
             "y": 79,
-            "note": "The county from the explainer, now named as the outbreak's center."
+            "note": "The county from the explainer is back. Now it's named as the center of the outbreak."
           }
         ],
-        "change": "Diverges: the disagreement moves inside government. A local coroner's finding contradicts the state's, so even the official version now has two versions."
+        "change": "Diverges: now the disagreement is inside government. The local coroner and the state reached different findings, so even the official version has two versions. And they're about one baby."
       },
       {
         "id": "IMG_0820",
@@ -218,20 +218,20 @@ const chains = [
           {
             "x": 20,
             "y": 82,
-            "note": "Published 1:51 pm. Captured four hours later."
+            "note": "It was published at 1:51 pm. I saw it about four hours later."
           },
           {
             "x": 44,
             "y": 69,
-            "note": "“Third death this year.” Which deaths are in that count?"
+            "note": "“Third death this year.” I keep wondering who's in that count, and who isn't."
           },
           {
             "x": 50,
             "y": 78,
-            "note": "The frame widens from one county to the whole country."
+            "note": "The frame pulls back from one county to the whole country."
           }
         ],
-        "change": "Point of change: a new death and a running total. With the coroner and the state split on the newborn, I can't tell from these captures whether that death is one of the three."
+        "change": "Point of change: another person has died, a woman this time, and now there's a running total. With the coroner and the state still split on the newborn, I can't tell from these captures whether he's one of the three."
       },
       {
         "id": "IMG_1202",
@@ -252,7 +252,7 @@ const chains = [
           {
             "x": 40,
             "y": 30,
-            "note": "“Measles in NC”: a North Carolina paper reports the Pennsylvania outbreak."
+            "note": "“Measles in NC” is the hook. A North Carolina paper is telling its readers about Pennsylvania."
           },
           {
             "x": 12,
@@ -262,10 +262,10 @@ const chains = [
           {
             "x": 50,
             "y": 61,
-            "note": "Nationwide, measles is up, “including those of Pennsylvania and Utah.”"
+            "note": "Nationally, measles is up, “including those of Pennsylvania and Utah.” By now, Pennsylvania is part of a sentence about somewhere else."
           }
         ],
-        "change": "Point of change: a Pennsylvania outbreak becomes a North Carolina story. The count is 25 new cases since Sept. 18, and the national frame arrives with it."
+        "change": "Point of change: Pennsylvania's outbreak shows up in a North Carolina paper. It comes with 25 new cases since Sept. 18 and a national frame."
       },
       {
         "id": "Pennsylvania confirms a fifth death associated with widening measles outbreak",
@@ -286,20 +286,20 @@ const chains = [
           {
             "x": 40,
             "y": 28,
-            "note": "“Fifth death”: up from the third death I captured on Sept. 13."
+            "note": "“Fifth death.” When I captured the NBC story on Sept. 13, it was the third."
           },
           {
             "x": 40,
             "y": 36,
-            "note": "An unvaccinated Lancaster County resident. The county is named, and the death is new."
+            "note": "An unvaccinated Lancaster County resident. This is someone new, and their county is named."
           },
           {
             "x": 40,
             "y": 78,
-            "note": "“Fifth death linked to a statewide outbreak.” The frame is now the state."
+            "note": "“Fifth death linked to a statewide outbreak.” The story belongs to the whole state now."
           }
         ],
-        "change": "Point of change: the count moves from three deaths on Sept. 13 to five by Sept. 30, and the frame moves from one county to the state. The captures don't say whether the newborn death in IMG_0695 is among the five."
+        "change": "Point of change: three deaths on Sept. 13 became five by Sept. 30, and the story grew from one county to the whole state. The captures still don't tell me whether the newborn is one of the five."
       }
     ]
   },
@@ -328,17 +328,17 @@ const chains = [
           {
             "x": 12,
             "y": 80,
-            "note": "Delivered by Google, credited to a Chicago TV station."
+            "note": "Google delivered it, but the credit goes to a Chicago TV station."
           },
           {
             "x": 46,
             "y": 85,
-            "note": "The whole story in three lines on a lock screen."
+            "note": "The whole story fits in three lines on my lock screen."
           },
           {
             "x": 89,
             "y": 77,
-            "note": "“now.” No page, no guidance, no instructions yet."
+            "note": "“now.” There's no page yet, and nothing telling a patient what to do."
           }
         ],
         "change": null
@@ -362,20 +362,20 @@ const chains = [
           {
             "x": 13,
             "y": 38,
-            "note": "Filed under Recalls. A local station covering a national recall."
+            "note": "It's filed under Recalls. A local station is covering a national recall."
           },
           {
             "x": 48,
             "y": 60,
-            "note": "The one line a patient needs, and the alert left it out: don't stop taking it."
+            "note": "This is the one line a patient needs: don't stop taking it. The alert left it out."
           },
           {
             "x": 60,
             "y": 68,
-            "note": "Updated 11:47 am. The push reached me nine hours later."
+            "note": "It was updated at 11:47 am. The push reached me nine hours later."
           }
         ],
-        "change": "Point of change: the alert drops the instruction. The article puts it back: don't stop the medication without talking to a doctor."
+        "change": "Point of change: the alert left out the instruction, and the article puts it back. Don't stop taking the medication without talking to a doctor first."
       },
       {
         "id": "IMG_1050",
@@ -403,20 +403,20 @@ const chains = [
           {
             "x": 44,
             "y": 10,
-            "note": "My own search, four weeks later, by manufacturer name."
+            "note": "Four weeks later, I searched the manufacturer's name myself."
           },
           {
             "x": 37,
             "y": 38,
-            "note": "The news result: the recall is now at the FDA's most urgent level."
+            "note": "The news result says the recall is now at the FDA's most urgent level."
           },
           {
             "x": 46,
             "y": 65,
-            "note": "Google's AI Overview, directly below it: no recent or major recall found. The FDA's own notice says otherwise."
+            "note": "Right below it, Google's AI Overview says it found no recent or major recall. The FDA's own notice says otherwise."
           }
         ],
-        "change": "Diverges: two versions on one screen. The news result says the recall escalated. The AI Overview says there's no recall to find. The FDA's recall notice for Vitruvias thyroid tablets was published Aug. 24, the day before my first capture. The AI version is the one that's wrong."
+        "change": "Diverges: two versions on one screen. The news result says the recall got more serious. The AI Overview says there's no recall to find. The FDA posted its recall notice for Vitruvias thyroid tablets on Aug. 24, the day before my first capture. The AI version is the one that's wrong."
       }
     ]
   },
@@ -445,17 +445,17 @@ const chains = [
           {
             "x": 50,
             "y": 38,
-            "note": "A stock photo. Remember it."
+            "note": "A stock photo. Hold onto it, because it comes back."
           },
           {
             "x": 45,
             "y": 64,
-            "note": "The article's question is who."
+            "note": "The article is asking who's tired."
           },
           {
             "x": 29,
             "y": 97,
-            "note": "The number, in the body: about 71.5%."
+            "note": "The number is down in the body: about 71.5%."
           }
         ],
         "change": null
@@ -479,20 +479,20 @@ const chains = [
           {
             "x": 50,
             "y": 36,
-            "note": "Same photo, now a video segment."
+            "note": "It's the same photo, now on a video segment."
           },
           {
             "x": 65,
             "y": 51,
-            "note": "71.5% becomes “nearly 3 in 4.”"
+            "note": "71.5% becomes “nearly 3 in 4.” It's easier to say, and a little less exact."
           },
           {
             "x": 48,
             "y": 85,
-            "note": "Who's feeling it drops out. Sleep tips come in."
+            "note": "Who's feeling it most drops out, and sleep tips take its place."
           }
         ],
-        "change": "Point of change: the percentage rounds up into a headline, and the question moves from who's tired to what you can do about it."
+        "change": "Point of change: the percentage rounds up into the headline, and the question changes from who's tired to what you can do about it."
       }
     ]
   },
@@ -521,7 +521,7 @@ const chains = [
           {
             "x": 37,
             "y": 27,
-            "note": "Picked by editors for a section called “The Science of Aging.”"
+            "note": "Editors picked this for a section called “The Science of Aging.”"
           },
           {
             "x": 33,
@@ -531,7 +531,7 @@ const chains = [
           {
             "x": 77,
             "y": 87,
-            "note": "Same photo as the article below."
+            "note": "It's the same photo as the article below."
           }
         ],
         "change": null
@@ -555,20 +555,20 @@ const chains = [
           {
             "x": 45,
             "y": 40,
-            "note": "The article says “young people.”"
+            "note": "The article itself says “young people.”"
           },
           {
             "x": 25,
             "y": 64,
-            "note": "Dated February. It reached me at the end of August."
+            "note": "It's dated February. It reached me at the end of August."
           },
           {
             "x": 50,
             "y": 79,
-            "note": "The same two walkers on the coast."
+            "note": "Same two walkers on the coast."
           }
         ],
-        "change": "Point of change: the teaser makes the donors younger and the story newer. The article is six months old."
+        "change": "Point of change: the teaser makes the donors younger and the story sound new. The article is six months old."
       }
     ]
   },
@@ -597,17 +597,17 @@ const chains = [
           {
             "x": 37,
             "y": 34,
-            "note": "An essay title."
+            "note": "This one has an essay title."
           },
           {
             "x": 65,
             "y": 45,
-            "note": "The argument: a sense of control can be false."
+            "note": "The essay argues that a sense of control can be false."
           },
           {
             "x": 70,
             "y": 76,
-            "note": "The cape."
+            "note": "Remember the cape."
           }
         ],
         "change": null
@@ -631,20 +631,20 @@ const chains = [
           {
             "x": 38,
             "y": 16,
-            "note": "In the feed, a first-person screening story."
+            "note": "In the feed, it's a first-person story about skipping a screening."
           },
           {
             "x": 25,
             "y": 25,
-            "note": "Same byline."
+            "note": "The byline is the same."
           },
           {
             "x": 77,
             "y": 17,
-            "note": "Same cape."
+            "note": "So is the cape."
           }
         ],
-        "change": "Point of change: the feed card turns an argument into a confession. Same writer, same image, captured 13 seconds apart."
+        "change": "Point of change: the feed card turns an argument into a confession. Same writer, same image. I captured the two 13 seconds apart."
       }
     ]
   },
@@ -660,7 +660,7 @@ const chains = [
         "date": "2026-09-06",
         "image": "images/IMG_0729.jpg",
         "w": 720,
-        "h": 1247,
+        "h": 1565,
         "alt": "Screenshot: CNN. Headline: Nearly 300 people exposed to goats with rabies at mobile petting zoo",
         "record": {
           "source": "CNN",
@@ -675,17 +675,17 @@ const chains = [
           {
             "x": 16,
             "y": 25,
-            "note": "Posted a day before I captured it."
+            "note": "This was posted a day before I captured it."
           },
           {
             "x": 33,
             "y": 28,
-            "note": "North Carolina. The place is only in the post text."
+            "note": "North Carolina is only in the post text."
           },
           {
             "x": 46,
             "y": 84,
-            "note": "The graphic carries the number and the goats. No state."
+            "note": "The graphic carries the number and the goats, but not the state."
           }
         ],
         "change": null
@@ -715,22 +715,22 @@ const chains = [
           {
             "x": 46,
             "y": 34,
-            "note": "Nationwide. No state, no event, no animal."
+            "note": "Nationwide. There's no state, no event and no animal."
           },
           {
             "x": 65,
             "y": 52,
-            "note": "“In response to recent…” The reason is cut off at the edge."
+            "note": "“In response to recent…” The reason gets cut off at the edge."
           }
         ],
-        "change": "Point of change: the petting zoo, the goats and North Carolina all drop out. What's left is a national trend."
+        "change": "Point of change: the petting zoo, the goats and North Carolina all drop out. What's left is a trend across the whole country."
       },
       {
         "id": "IMG_0778",
         "date": "2026-09-11",
         "image": "images/IMG_0778.jpg",
         "w": 720,
-        "h": 1124,
+        "h": 1565,
         "alt": "Screenshot: 101.5 WPDH. Headline: Bat tests positive for rabies in the Hudson Valley",
         "record": {
           "source": "101.5 WPDH",
@@ -745,12 +745,12 @@ const chains = [
           {
             "x": 77,
             "y": 14,
-            "note": "Hudson Valley health officials. A new place and a new animal."
+            "note": "Hudson Valley health officials. It's a new place and a new animal."
           },
           {
             "x": 50,
             "y": 54,
-            "note": "Local news, in my region."
+            "note": "This is local news, in my region."
           },
           {
             "x": 50,
@@ -758,7 +758,7 @@ const chains = [
             "note": "The details are in the comments, not the post."
           }
         ],
-        "change": "Point of change: the national trend comes back as a local event. It reads as its own story, not a continuation of the first."
+        "change": "Point of change: the national trend comes back as something happening here. It reads like its own story, not the next chapter of the first one."
       },
       {
         "id": "IMG_1155",
@@ -784,15 +784,15 @@ const chains = [
           {
             "x": 23,
             "y": 45.6,
-            "note": "Local officials, not a national outlet."
+            "note": "It's local officials talking now, not a national outlet."
           },
           {
             "x": 33,
             "y": 56.7,
-            "note": "The closer it gets to home, the finer the detail: a trail, a street, a day."
+            "note": "The closer it gets to home, the finer the detail gets: a trail, a street, a day. And a woman who was bitten."
           }
         ],
-        "change": "Point of change: a second local event, a coyote in Westchester, two weeks after the national alert. The closer the story gets, the more specific it gets about place."
+        "change": "Point of change: two weeks after the national alert, there's a second local event, a coyote in Westchester. The closer the story gets, the more specific it gets about place."
       }
     ]
   },
@@ -822,17 +822,17 @@ const chains = [
           {
             "x": 38,
             "y": 17,
-            "note": "The place and the warning, in one on-screen banner."
+            "note": "The place and the warning share one banner on the screen."
           },
           {
             "x": 50,
             "y": 45,
-            "note": "No agency, no outlet, no byline in frame. The authority is a face."
+            "note": "There's no agency, outlet or byline in the frame. The authority here is a face."
           },
           {
             "x": 89,
             "y": 7.5,
-            "note": "The creator's own date stamp, three days before I saw it."
+            "note": "The creator dated it three days before I saw it."
           }
         ],
         "change": null
@@ -856,20 +856,20 @@ const chains = [
           {
             "x": 14,
             "y": 30,
-            "note": "Now an emergency, declared by counties."
+            "note": "Now it's an emergency, declared by counties."
           },
           {
             "x": 10,
             "y": 43.5,
-            "note": "A death becomes a clause: “killed one woman in Tampa.”"
+            "note": "A woman's death is folded into a clause: “killed one woman in Tampa.”"
           },
           {
             "x": 46,
             "y": 82,
-            "note": "The CDC shows up only in the photo credit."
+            "note": "The CDC only shows up in the photo credit."
           }
         ],
-        "change": "Point of change: a creator's warning becomes an official emergency, and the outbreak now has a death attached."
+        "change": "Point of change: one creator's warning becomes an official emergency, and now someone has died."
       },
       {
         "id": "IMG_1091",
@@ -900,10 +900,10 @@ const chains = [
           {
             "x": 48,
             "y": 90,
-            "note": "“First … in the state this year.” Three different firsts on one screen."
+            "note": "“First … in the state this year.” That's three different firsts on one screen, for one woman."
           }
         ],
-        "change": "Point of change: going back a week to the local paper, the death has a name and a family, and “first” means three different things depending on which line you read. Published a week before the Post story. Found 24 seconds after it."
+        "change": "Point of change: I went back a week to the local paper. Here the woman who died has a name and a family, and “first” means three different things depending on which line you read. It was published a week before the Post story. I found it 24 seconds after."
       }
     ]
   },
@@ -932,17 +932,17 @@ const chains = [
           {
             "x": 50,
             "y": 46,
-            "note": "Filed as local news."
+            "note": "It's filed as local news."
           },
           {
             "x": 46,
             "y": 56,
-            "note": "The family's version: a fundraiser."
+            "note": "This is the family's version: a fundraiser for their teen."
           },
           {
             "x": 46,
             "y": 80,
-            "note": "Published Aug. 28. I found it Sept. 25."
+            "note": "It was published Aug. 28. I didn't find it until Sept. 25."
           }
         ],
         "change": null
@@ -972,15 +972,15 @@ const chains = [
           {
             "x": 38,
             "y": 22,
-            "note": "The official version: no name released."
+            "note": "In the official version, no name is released."
           },
           {
             "x": 48,
             "y": 31,
-            "note": "The prognosis, quoted from the state."
+            "note": "The prognosis comes straight from the state."
           }
         ],
-        "change": "Point of change: from the family's fundraiser to the state's statement. The family has a cause to give to. The state has a prognosis, and no name."
+        "change": "Point of change: the family's fundraiser becomes the state's statement. The family gives you a way to help. The state gives a prognosis, and no name."
       }
     ]
   },
@@ -1009,17 +1009,17 @@ const chains = [
           {
             "x": 50,
             "y": 33,
-            "note": "“Radio silence.” The absence is the news."
+            "note": "“Radio silence.” What's missing is the news."
           },
           {
             "x": 50,
             "y": 41.5,
-            "note": "The deck names who's quiet."
+            "note": "The deck names who's being quiet."
           },
           {
             "x": 50,
             "y": 51,
-            "note": "Late August, before the season starts."
+            "note": "It's late August, before the season starts."
           }
         ],
         "change": null
@@ -1048,7 +1048,7 @@ const chains = [
           {
             "x": 48,
             "y": 43,
-            "note": "The stakes arrive: deaths, and children."
+            "note": "Now the stakes are named: deaths, and children."
           },
           {
             "x": 48,
@@ -1056,7 +1056,7 @@ const chains = [
             "note": "The number is in the photo caption."
           }
         ],
-        "change": "Point of change: a service piece about where to get a shot becomes a story about what happens without the campaign. Four weeks later, the missing push has consequences attached."
+        "change": "Point of change: a service piece about where to get a shot becomes a story about what happens without the campaign. Four weeks later, the silence has consequences."
       }
     ]
   },
@@ -1086,17 +1086,17 @@ const chains = [
           {
             "x": 40,
             "y": 36,
-            "note": "Possible mass food poisoning among employees, after a drill."
+            "note": "A drill, and then possible mass food poisoning among the employees."
           },
           {
             "x": 40,
             "y": 50,
-            "note": "Published Sep 15, updated 15 days before capture."
+            "note": "It was published Sept. 15 and updated 15 days before I captured it."
           },
           {
             "x": 20,
             "y": 70,
-            "note": "“Developing story.” The outbreak isn't named yet."
+            "note": "“Developing story.” Nobody has named the outbreak yet."
           }
         ],
         "change": null
@@ -1120,20 +1120,20 @@ const chains = [
           {
             "x": 35,
             "y": 62,
-            "note": "Norovirus, confirmed. The cause is now named."
+            "note": "Norovirus, confirmed. Now the cause has a name."
           },
           {
             "x": 40,
             "y": 81,
-            "note": "Sickened 60. The “possible” outbreak is now a count."
+            "note": "It sickened 60 people. The “possible” outbreak is a count now."
           },
           {
             "x": 20,
             "y": 88,
-            "note": "The Sept. 9 event at the county's Emergency Management facility."
+            "note": "The drill was Sept. 9, at the county's Emergency Management facility."
           }
         ],
-        "change": "Point of change: “possible mass food poisoning” becomes a confirmed norovirus outbreak with 60 people sick, and the drill's date is named."
+        "change": "Point of change: “possible mass food poisoning” becomes a confirmed norovirus outbreak. Sixty people got sick, and the drill's date is named."
       }
     ]
   },
@@ -1163,17 +1163,17 @@ const chains = [
           {
             "x": 40,
             "y": 33,
-            "note": "“Nightmare” and “explosive” diarrhea, both in the headline."
+            "note": "“Nightmare” and “explosive” diarrhea are both in the headline."
           },
           {
             "x": 30,
             "y": 54,
-            "note": "Updated on September 10, 2026."
+            "note": "It was updated on September 10, 2026."
           },
           {
             "x": 50,
             "y": 70,
-            "note": "The subject is a celebrity, not a patient or a doctor."
+            "note": "The story is about a celebrity, not a patient or a doctor."
           }
         ],
         "change": null
@@ -1202,7 +1202,7 @@ const chains = [
           {
             "x": 25,
             "y": 51,
-            "note": "Updated on October 21, 2026. The date moved, not the story."
+            "note": "It was updated October 21, 2026. The date moved. The story didn't."
           },
           {
             "x": 50,
@@ -1210,7 +1210,7 @@ const chains = [
             "note": "The photo is from the 2025 Venice festival, not this week."
           }
         ],
-        "change": "Point of change: the headline drops “explosive” and adds “just one injection.” The story is the same one, and the update is six weeks later."
+        "change": "Point of change: the headline drops “explosive” and adds “just one injection.” It's the same story, updated six weeks later."
       }
     ]
   },
@@ -1240,17 +1240,17 @@ const chains = [
           {
             "x": 50,
             "y": 66,
-            "note": "A state of emergency, after a spike in cases. No death yet."
+            "note": "A state of emergency after a spike in cases. Nobody has died yet."
           },
           {
             "x": 50,
             "y": 79,
-            "note": "The deadly outbreak is Pennsylvania's. New York's cases are only “up.”"
+            "note": "Here, the deadly outbreak is still Pennsylvania's. New York's cases are just “up.”"
           },
           {
             "x": 30,
             "y": 91,
-            "note": "Published Oct. 6. I captured it a week later."
+            "note": "It was published Oct. 6. It took a week to reach me."
           }
         ],
         "change": null
@@ -1274,20 +1274,20 @@ const chains = [
           {
             "x": 50,
             "y": 13,
-            "note": "Lewis County, and 15 cases this year. The post gives a place and a count."
+            "note": "Lewis County, and 15 cases this year. Now there's a place and a number."
           },
           {
             "x": 50,
             "y": 23,
-            "note": "It ends on MMR vaccination. The post tells you what to do."
+            "note": "It ends on MMR vaccination. After the news, it tells you what you can do."
           },
           {
             "x": 45,
             "y": 82,
-            "note": "The graphic says “first such death in 30 years.” That's the claim the rest of the post hangs on."
+            "note": "The graphic says “first such death in 30 years.” Everything else in the post leans on that line, but the headline starts with a child."
           }
         ],
-        "change": "Point of change: an emergency declaration over a spike in cases becomes a death. The county, Lewis, is named for the first time, and the post ends on MMR vaccination."
+        "change": "Point of change: the emergency becomes a loss. A child has died. Lewis County is named for the first time, and the post ends with a message about MMR vaccination."
       },
       {
         "id": "IMG_1827",
@@ -1308,20 +1308,20 @@ const chains = [
           {
             "x": 50,
             "y": 11.5,
-            "note": "“First measles death in more than three decades.” Same claim, new teller."
+            "note": "“First measles death in more than three decades.” It's the same claim, told by someone new."
           },
           {
             "x": 60,
             "y": 31,
-            "note": "The map: all of New York, one color. The county isn't in the frame."
+            "note": "The map shows all of New York in one color. You can't find Lewis County in it."
           },
           {
             "x": 50,
             "y": 79,
-            "note": "“Confirms” and “statewide outbreak” are new words. The first post had neither."
+            "note": "“Confirms” and “statewide outbreak” are new words. The first post didn't use either one."
           }
         ],
-        "change": "Point of change: a child from Lewis County becomes “New York,” and the frame moves from one county's case count to a statewide outbreak. The MMR message, the county and the 15 cases aren't in the visible text of the second post."
+        "change": "Point of change: the child from Lewis County becomes “New York,” and the story moves from one county's cases to a statewide outbreak. The MMR message, the county and the 15 cases aren't in the visible text of this post."
       }
     ]
   },
@@ -1351,7 +1351,7 @@ const chains = [
           {
             "x": 40,
             "y": 18,
-            "note": "“A Long-Ignored Syndrome.” The headline never names it."
+            "note": "“A Long-Ignored Syndrome.” The headline never says which one."
           },
           {
             "x": 30,
@@ -1361,7 +1361,7 @@ const chains = [
           {
             "x": 50,
             "y": 60,
-            "note": "It opens on one 19-year-old college student and her heart rate."
+            "note": "It opens on one 19-year-old college student and her heart rate. She's the way in."
           }
         ],
         "change": null
@@ -1386,7 +1386,7 @@ const chains = [
           {
             "x": 50,
             "y": 15,
-            "note": "POTS, named in the first words, tied to autoimmunity."
+            "note": "POTS is named in the first words, and tied to autoimmunity."
           },
           {
             "x": 50,
@@ -1396,10 +1396,10 @@ const chains = [
           {
             "x": 50,
             "y": 95,
-            "note": "The graphic repeats the headline from Oct. 29, cut off at the edge."
+            "note": "The graphic repeats the Oct. 29 headline, cut off at the edge."
           }
         ],
-        "change": "Point of change: the headline that held back the name becomes a post that leads with it. The patient story is gone, and a new angle arrives: drugs that target the root cause. The framing of the rise is hedged. COVID, or greater awareness."
+        "change": "Point of change: the headline that held back the name becomes a post that leads with it. The student is gone, and a new angle takes her place: drugs that target the root cause. The reason for the rise is hedged. It's COVID, or it's greater awareness."
       }
     ]
   },
@@ -1429,12 +1429,12 @@ const chains = [
           {
             "x": 45,
             "y": 33,
-            "note": "Sudden vision loss, told as patients suing the drugmakers."
+            "note": "Sudden vision loss, told through patients suing the drugmakers."
           },
           {
             "x": 45,
             "y": 42,
-            "note": "“On warning labels outside of U.S.” The risk is already named elsewhere."
+            "note": "“On warning labels outside of U.S.” The risk already has a name somewhere else."
           },
           {
             "x": 30,
@@ -1463,20 +1463,20 @@ const chains = [
           {
             "x": 45,
             "y": 39,
-            "note": "“Risk Rare.” The FDA is the teller now, and the headline reassures."
+            "note": "“Risk Rare.” The FDA is telling it now, and the headline is reassuring."
           },
           {
             "x": 40,
             "y": 42,
-            "note": "Four hours old, 2.7 million notifications. It reached me as a push."
+            "note": "Four hours old, with 2.7 million notifications. It reached me as a push."
           },
           {
             "x": 45,
             "y": 77,
-            "note": "“2 to 3 extra cases per 100,000 users a year.” And: “This is not a recall.”"
+            "note": "“2 to 3 extra cases per 100,000 users a year.” And then, “This is not a recall.”"
           }
         ],
-        "change": "Point of change: a lawsuit story about a risk on labels abroad becomes an FDA warning on all GLP-1 labels. The word “recall” shows up only to be ruled out, and the number arrives as a reassurance."
+        "change": "Point of change: a lawsuit story about a risk on labels abroad becomes an FDA warning on all GLP-1 labels. “Recall” only shows up to be ruled out, and the number arrives as reassurance."
       }
     ]
   },
@@ -1506,17 +1506,17 @@ const chains = [
           {
             "x": 50,
             "y": 20,
-            "note": "“Third measles-related death this week.” The count is in the headline."
+            "note": "The headline is about a baby in Wisconsin, but it leads with the count: the third measles-related death this week."
           },
           {
             "x": 45,
             "y": 65,
-            "note": "The caption: eight deaths so far in 2026, across the states."
+            "note": "The caption puts it at eight deaths so far in 2026, across the states."
           },
           {
             "x": 50,
             "y": 84,
-            "note": "A Wisconsin first in more than 35 years, and the third in the US this week."
+            "note": "It's Wisconsin's first in more than 35 years, and the country's third this week."
           }
         ],
         "change": null
@@ -1540,7 +1540,7 @@ const chains = [
           {
             "x": 50,
             "y": 31,
-            "note": "Cases now, not deaths: more than 5,000 this year."
+            "note": "It's cases now, not deaths. More than 5,000 this year."
           },
           {
             "x": 50,
@@ -1550,10 +1550,10 @@ const chains = [
           {
             "x": 40,
             "y": 82,
-            "note": "The photo is a vaccine clinic in Pennsylvania, last month. The count is national, the picture is local."
+            "note": "The photo is from a vaccine clinic in Pennsylvania last month. The number covers the whole country. The picture is one clinic."
           }
         ],
-        "change": "Point of change: a state's first death in 35 years becomes a national count of cases, also at a 35-year high. The unit changes from deaths to cases, and the death count drops out of the frame."
+        "change": "Point of change: two days later, the story is a count of cases, also the highest in 35 years. It switches from deaths to cases, and the deaths drop out of the frame."
       }
     ]
   }
@@ -1601,7 +1601,7 @@ const grids = [
   {
     "id": "g01",
     "title": "No threat claim",
-    "caption": "Four captures from the same five days that don't meet my own Capture Rule. None of them says anyone else is at risk. They came through the same feed, in the same slot, as the outbreak coverage above, and that's the only reason they're here. Kept as contrast, not as data.",
+    "caption": "Five captures that don't meet my own Capture Rule. None of them says anyone else is at risk. They came through the same feed as the outbreak coverage, and that's the only reason they're here. I'm keeping them as contrast, not as data.",
     "items": [
       {
         "id": "IMG_0529",
@@ -1985,7 +1985,7 @@ const crops = [
         "detail": "images/IMG_0696-detail2.jpg"
       }
     ],
-    "annotation": "He died in August 2024. This ran in September 2026. The two years in between are the part I didn't get."
+    "annotation": "He was six, and he died in August 2024. This ran in September 2026. The two years in between are the part I didn't get."
   },
   {
     "id": "IMG_1093",
@@ -2075,7 +2075,7 @@ const isolatedCaptures = [
       "captured": "2026-08-30 10:43"
     },
     "words": {
-      "text": "Years of injuries, one feed post.",
+      "text": "Years of riders hurt, in one post.",
       "x": 5,
       "y": 62
     }
@@ -2095,7 +2095,7 @@ const isolatedCaptures = [
       "captured": "2026-08-30 12:20"
     },
     "words": {
-      "text": "Hedged headline. Unhedged art.",
+      "text": "The headline hedges. The art doesn't.",
       "x": 5,
       "y": 86
     }
@@ -2176,7 +2176,7 @@ const isolatedCaptures = [
       "captured": "2026-08-30 12:24"
     },
     "words": {
-      "text": "June photo. August count.",
+      "text": "The photo's from June. The count's from August.",
       "x": 5,
       "y": 20
     }
@@ -2196,7 +2196,7 @@ const isolatedCaptures = [
       "captured": "2026-08-30 12:24"
     },
     "words": {
-      "text": "A cure story from the markets desk.",
+      "text": "A cancer breakthrough, told by a business magazine.",
       "x": 30,
       "y": 62
     }
@@ -2317,7 +2317,7 @@ const isolatedCaptures = [
       "captured": "2026-09-04 16:05"
     },
     "words": {
-      "text": "Deaths, reported as a trial halt.",
+      "text": "People died, and the story is the halt.",
       "x": 5,
       "y": 53
     }
@@ -2409,7 +2409,7 @@ const isolatedCaptures = [
     "date": "2026-09-22",
     "image": "images/IMG_1017.jpg",
     "w": 720,
-    "h": 859,
+    "h": 1565,
     "alt": "Screenshot: drmaryclaire, resharing USA Today. Headline: Exclusive: FDA warnings persisted as UTIs turned deadly in menopause",
     "record": {
       "source": "drmaryclaire, resharing USA Today",
@@ -2461,7 +2461,7 @@ const isolatedCaptures = [
       "captured": "2026-09-29 10:48"
     },
     "words": {
-      "text": "A diagnosis headlines a neighbor feud.",
+      "text": "His autism leads the headline. His crisis follows.",
       "x": 5,
       "y": 62
     },
@@ -2482,7 +2482,7 @@ const isolatedCaptures = [
       "captured": "2026-09-30 18:45"
     },
     "words": {
-      "text": "Overlooked in women. Heart risk follows.",
+      "text": "Overlooked in women. Their hearts carry the risk.",
       "x": 5,
       "y": 30
     }
@@ -2522,7 +2522,7 @@ const isolatedCaptures = [
       "captured": "2026-09-30 18:51"
     },
     "words": {
-      "text": "New option for some adults.",
+      "text": "A new choice, if you're 50 or older.",
       "x": 5,
       "y": 40
     }
@@ -2603,7 +2603,7 @@ const isolatedCaptures = [
     },
     "redaction": "Covered the comment box, which shows my own Facebook name and account photo.",
     "words": {
-      "text": "7-OH goes unexplained in the headline.",
+      "text": "A toddler hurt, and 7-OH never explained.",
       "x": 5,
       "y": 12
     }

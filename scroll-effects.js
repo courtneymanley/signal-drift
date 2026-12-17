@@ -41,22 +41,7 @@
 
   if (reduceMotion) return; // CSS already shows reveal/draw-line targets in their final state
 
-  // ---- tag reveal + draw-line targets ----
-  document
-    .querySelectorAll(".chain, .sequence-block, .grid-block, .crop-plate, .words-card, .out-section, .vision-page section, .vision-lead")
-    .forEach(el => el.classList.add("reveal"));
-
-  document
-    .querySelectorAll(".change-connector, .branch-change-text")
-    .forEach(el => el.classList.add("draw-line"));
-
-  const targets = document.querySelectorAll(".reveal, .draw-line");
-
-  if (!("IntersectionObserver" in window) || targets.length === 0) {
-    targets.forEach(el => el.classList.add("in-view"));
-    return;
-  }
-
+  if (!("IntersectionObserver" in window)) return;
   const observer = new IntersectionObserver(
     entries => {
       entries.forEach(entry => {
@@ -66,10 +51,24 @@
         }
       });
     },
-    // threshold 0, not a fraction of the element: a tall chain (Measles is ~6000px on
-    // a phone) can never be 15% visible at once and would stay at opacity 0 forever.
+    // threshold 0, not a fraction of the element: a tall chain can never be
+    // 15% visible at once and would stay at opacity 0 forever.
     { threshold: 0, rootMargin: "0px 0px -40px 0px" }
   );
 
-  targets.forEach(el => observer.observe(el));
+  // ---- tag reveal + draw-line targets ----
+  // Runs on load, and again each time the log draws a new page of the journey.
+  function arm() {
+  document
+    .querySelectorAll(".chain, .sequence-block, .grid-block, .crop-plate, .words-card, .out-section, .last-stop, .leg-card, .chain-card, .vision-page section, .vision-lead")
+    .forEach(el => el.classList.add("reveal"));
+
+  document
+    .querySelectorAll(".change-connector, .branch-change-text")
+    .forEach(el => el.classList.add("draw-line"));
+
+  document.querySelectorAll(".reveal:not(.in-view), .draw-line:not(.in-view)").forEach(el => observer.observe(el));
+  }
+  arm();
+  document.addEventListener("signaldrift:render", arm);
 })();
